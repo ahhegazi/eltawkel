@@ -41,7 +41,14 @@ button{border:0;padding:12px 14px;border-radius:10px;font-weight:900;cursor:poin
 .dashCard{background:#fff;border:2px solid #e2e8f0;border-radius:14px;padding:14px;text-align:center;cursor:pointer}.dashCard:hover{border-color:#0d9488}.dashCard b{font-size:22px;display:block}
 .numRow{display:flex;justify-content:space-between;align-items:center;background:#fff;border:2px solid #e9d5ff;border-radius:10px;padding:8px;margin:5px 0}.numRow.active{border-color:#9333ea;background:#faf5ff}
 .custRow{display:flex;justify-content:space-between;align-items:center;background:#f8fafc;border:2px solid #e2e8f0;border-radius:10px;padding:8px;margin:5px 0}
-@media(max-width:750px){.layout{flex-direction:column}.sidebar{width:100%;min-height:auto;position:static;display:none}.sidebar.open{display:block}.grid{grid-template-columns:1fr 1fr}}
+.vodaGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.vBox{background:#fff;border:2px solid #e9d5ff;border-radius:10px;padding:6px;text-align:center;cursor:pointer;font-size:12px}
+.vBox.active{border-color:#9333ea;background:#faf5ff;box-shadow:0 0 0 2px #9333ea33}
+.vBox b{font-size:13px;display:block}
+.vBox .lim{font-size:11px;color:#475569;line-height:1.4}
+.vBox .bar{height:6px;background:#e2e8f0;border-radius:10px;overflow:hidden;margin:3px 0}
+.vBox .fill{height:100%;background:#9333ea}
+@media(max-width:750px){.layout{flex-direction:column}.sidebar{width:100%;min-height:auto;position:static;display:none}.sidebar.open{display:block}.grid{grid-template-columns:1fr 1fr}.vodaGrid{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -104,7 +111,7 @@ button{border:0;padding:12px 14px;border-radius:10px;font-weight:900;cursor:poin
 <div class="sectionTitle">🟣 فودافون كاش - اختار الرقم الأول</div>
 <div class="card"><div class="wbox voda">
 <div class="flex" style="justify-content:space-between"><b>🟣 إجمالي فودافون - 10 أرقام</b><b id="vodaBal" style="font-size:22px">0 ج</b></div>
-<p class="small">⚠️ لازم تختار الرقم اللي هتشتغل عليه الأول.</p>
+<p class="small">⚠️ كل خط: 60 ألف دخول / 60 ألف خروج في اليوم - 200 ألف في الشهر. دوس على المربع عشان تختار الخط.</p>
 <div class="row"><div style="flex:1"><span class="lbl">📱 اختار رقم فودافون</span><select id="vodaNumSel" onchange="changeVodaNum()"></select></div></div>
 <div class="flex" style="justify-content:space-between"><span class="small">الرقم المختار: <b id="vodaSelectedLabel">-</b></span><span class="small">رصيد الرقم ده: <b id="vodaSelectedBal">0</b> ج</span></div>
 <div id="vodaNumsList"></div>
@@ -155,11 +162,11 @@ button{border:0;padding:12px 14px;border-radius:10px;font-weight:900;cursor:poin
 <div id="page-maint" class="page">
 <div class="sectionTitle">🔧 الصيانة - بس</div>
 <div class="card">
-<p class="small">💡 ضغطة واحدة: يتحفظ الجهاز + العميل + تيليجرام يبعت لصاحب المحل لوحده.</p>
+<p class="small">💡 ضغطة واحدة: يتحفظ الجهاز + العميل + تيليجرام يبعت لوحده + الاستيكر الصغير يتطبع.</p>
 <div class="row"><input id="mName" placeholder="اسم العميل" list="custList"><input id="mPhone" placeholder="رقم العميل" list="custPhones"><input id="mDev" placeholder="نوع الجهاز"></div>
 <datalist id="custList"></datalist><datalist id="custPhones"></datalist>
 <div class="row"><input id="mProb" placeholder="العطل"><input id="mPrice" type="number" placeholder="السعر المتفق عليه"><input id="mPaid" type="number" placeholder="المدفوع مقدم"></div>
-<button class="teal" style="width:100%" onclick="addMaint()">+ إضافة جهاز صيانة + ابعت تيليجرام لصاحب المحل 📲</button>
+<button class="teal" style="width:100%" onclick="addMaint()">+ إضافة جهاز صيانة 📲</button>
 <div id="maintList"></div>
 </div></div>
 <div id="page-customers" class="page">
@@ -217,6 +224,7 @@ if(!state.walletNames)state.walletNames=defaultState.walletNames;
 delete state.walletNames.orange;delete state.walletNames.etisalat;delete state.walletNames.fawry;
 if(!Array.isArray(state.vodaNumbers))state.vodaNumbers=[];
 if(state.vodaSel==null)state.vodaSel=0;
+state.vodaNumbers.forEach(n=>{if(n.dayIn==null)n.dayIn=0;if(n.dayOut==null)n.dayOut=0;if(n.monthIn==null)n.monthIn=0;if(n.monthOut==null)n.monthOut=0;if(!n.lastDay)n.lastDay=todayKey();if(!n.lastMonth)n.lastMonth=new Date().getFullYear()+'-'+(new Date().getMonth()+1);});
 if(!state.machines)state.machines={fawry:0,opay:0,aman:0};
 if(!state.delegates)state.delegates={fawry:0,opay:0,aman:0};
 if(!Array.isArray(state.logs))state.logs=[];
@@ -252,13 +260,41 @@ function addCustomerManual(){var n=$('newCustName').value.trim(),p=$('newCustPho
 function useCustomer(i){var c=state.customers[i];$('mName').value=c.name;$('mPhone').value=c.phone;showPage('maint');}
 function delCustomer(i){if(confirm('هتمسح العميل؟')){state.customers.splice(i,1);save();}}
 function renderCustomers(){var q=(($('custSearch')&&$('custSearch').value)||'').toLowerCase();var list=state.customers.map((c,i)=>({...c,idx:i}));if(q)list=list.filter(c=>(c.name+' '+c.phone).toLowerCase().includes(q));$('custTotal').innerText=state.customers.length;$('custListBox').innerHTML=list.map(c=>`<div class="custRow"><div><b>${c.name}</b> - ${c.phone}<br><span class="small">مرات الصيانة: ${c.count||1} - آخر مرة: ${c.last||''}</span></div><div><button class="smallBtn teal" onclick="useCustomer(${c.idx})">استخدم في صيانة</button> <button class="smallBtn red" onclick="delCustomer(${c.idx})">حذف</button></div></div>`).join('')||'لسه مفيش عملا';var dl1=$('custList'),dl2=$('custPhones');if(dl1)dl1.innerHTML=state.customers.map(c=>`<option value="${c.name}">`).join('');if(dl2)dl2.innerHTML=state.customers.map(c=>`<option value="${c.phone}">`).join('');if($('hCust'))$('hCust').innerText=state.customers.length+' عميل';}
-function addVodaNum(){var name=$('newVodaName').value.trim(),phone=$('newVodaPhone').value.trim(),bal=+$('newVodaBal').value||0;if(!phone)return alert('اكتب رقم فودافون');if(!name)name='رقم '+(state.vodaNumbers.length+1);state.vodaNumbers.push({name:name,phone:phone,bal:bal});state.vodaSel=state.vodaNumbers.length-1;$('newVodaName').value='';$('newVodaPhone').value='';$('newVodaBal').value='';save();alert('اتضاف الرقم ✅');}
-function add10VodaNums(){if(state.vodaNumbers.length>=10)return alert('عندك 10 أرقام');for(var i=state.vodaNumbers.length+1;i<=10;i++)state.vodaNumbers.push({name:'رقم '+i,phone:'',bal:0});save();alert('جهزت 10 أرقام ✅');}
+function addVodaNum(){var name=$('newVodaName').value.trim(),phone=$('newVodaPhone').value.trim(),bal=+$('newVodaBal').value||0;if(!phone)return alert('اكتب رقم فودافون');if(!name)name='رقم '+(state.vodaNumbers.length+1);state.vodaNumbers.push({name:name,phone:phone,bal:bal,dayIn:0,dayOut:0,monthIn:0,monthOut:0,lastDay:todayKey(),lastMonth:new Date().getFullYear()+'-'+(new Date().getMonth()+1)});state.vodaSel=state.vodaNumbers.length-1;$('newVodaName').value='';$('newVodaPhone').value='';$('newVodaBal').value='';save();alert('اتضاف الرقم ✅');}
+function add10VodaNums(){if(state.vodaNumbers.length>=10)return alert('عندك 10 أرقام');for(var i=state.vodaNumbers.length+1;i<=10;i++)state.vodaNumbers.push({name:'رقم '+i,phone:'',bal:0,dayIn:0,dayOut:0,monthIn:0,monthOut:0,lastDay:todayKey(),lastMonth:new Date().getFullYear()+'-'+(new Date().getMonth()+1)});save();alert('جهزت 10 أرقام ✅');}
 function changeVodaNum(){state.vodaSel=+$('vodaNumSel').value||0;render();}
-function selectVodaNum(i){state.vodaSel=i;save();showPage('voda');}
+function selectVodaNum(i){state.vodaSel=i;save();}
 function editVodaNum(i){var n=state.vodaNumbers[i];var name=prompt('اسم الرقم:',n.name);if(name===null)return;var phone=prompt('رقم فودافون:',n.phone);if(phone===null)return;var bal=prompt('رصيد الرقم:',n.bal);if(bal===null)return;n.name=name;n.phone=phone;n.bal=+bal||0;save();}
 function delVodaNum(i){if(confirm('هتمسح الرقم؟')){state.vodaNumbers.splice(i,1);state.vodaSel=0;save();}}
-function renderVodaNums(){var sel=$('vodaNumSel');if(!sel)return;if(!state.vodaNumbers.length){sel.innerHTML='<option>مفيش أرقام - ضيف رقم الأول</option>';$('vodaNumsList').innerHTML='<p class="small">دوس + جهز 10 أرقام</p>';return;}sel.innerHTML=state.vodaNumbers.map((n,i)=>`<option value="${i}">${n.name} - ${n.phone||'بدون رقم'} - ${(+n.bal||0).toLocaleString()} ج</option>`).join('');if(state.vodaSel>=state.vodaNumbers.length)state.vodaSel=0;sel.value=state.vodaSel;var cur=state.vodaNumbers[state.vodaSel];$('vodaSelectedLabel').innerText=cur.name+' - '+cur.phone;$('vodaSelectedBal').innerText=(+cur.bal||0).toLocaleString();if($('hVodaNum'))$('hVodaNum').innerText='الرقم المختار: '+cur.name+' - '+cur.phone;$('vodaNumsList').innerHTML=state.vodaNumbers.map((n,i)=>`<div class="numRow ${i===state.vodaSel?'active':''}"><div><b>${n.name}</b> - ${n.phone||'بدون رقم'}<br><span class="small">رصيد: <b>${(+n.bal||0).toLocaleString()} ج</b></span></div><div><button class="smallBtn teal" onclick="selectVodaNum(${i})">اختار ✅</button> <button class="smallBtn gray" onclick="editVodaNum(${i})">تعديل ✏️</button> <button class="smallBtn red" onclick="delVodaNum(${i})">حذف</button></div></div>`).join('');}
+function renderVodaNums(){
+var sel=$('vodaNumSel');if(!sel)return;
+if(!state.vodaNumbers.length){sel.innerHTML='<option>مفيش أرقام - ضيف رقم الأول</option>';$('vodaNumsList').innerHTML='<p class="small">دوس + جهز 10 أرقام</p>';return;}
+var today=todayKey();
+var thisMonth=new Date().getFullYear()+'-'+(new Date().getMonth()+1);
+sel.innerHTML=state.vodaNumbers.map((n,i)=>`<option value="${i}">${n.name} - ${n.phone||'بدون رقم'} - ${(+n.bal||0).toLocaleString()} ج</option>`).join('');
+if(state.vodaSel>=state.vodaNumbers.length)state.vodaSel=0;
+sel.value=state.vodaSel;
+var cur=state.vodaNumbers[state.vodaSel];
+$('vodaSelectedLabel').innerText=cur.name+' - '+cur.phone;
+$('vodaSelectedBal').innerText=(+cur.bal||0).toLocaleString();
+if($('hVodaNum'))$('hVodaNum').innerText='الرقم المختار: '+cur.name+' - '+cur.phone;
+$('vodaNumsList').innerHTML='<div class="vodaGrid">'+state.vodaNumbers.map((n,i)=>{
+if(n.lastDay!==today){n.dayIn=0;n.dayOut=0;n.lastDay=today;}
+if(n.lastMonth!==thisMonth){n.monthIn=0;n.monthOut=0;n.lastMonth=thisMonth;}
+var dayIn=n.dayIn||0, dayOut=n.dayOut||0;
+var monthTotal=(n.monthIn||0)+(n.monthOut||0);
+var dayLeft=60000-dayIn, outLeft=60000-dayOut, monthLeft=200000-monthTotal;
+var pct=Math.min(100,Math.round(monthTotal/200000*100));
+return `<div class="vBox ${i===state.vodaSel?'active':''}" onclick="selectVodaNum(${i})">
+<b>${n.name}</b><span>${n.phone||'بدون رقم'}</span><br>
+<b style="color:#9333ea">${(+n.bal||0).toLocaleString()} ج</b>
+<div class="lim">⬇️ دخل اليوم: ${dayIn.toLocaleString()}<br>⬆️ خرج اليوم: ${dayOut.toLocaleString()}<br>📅 فاضل دخول: ${dayLeft.toLocaleString()}<br>📅 فاضل خروج: ${outLeft.toLocaleString()}<br>📆 الشهر: ${monthTotal.toLocaleString()} / 200,000<br>فاضل شهر: ${monthLeft.toLocaleString()}</div>
+<div class="bar"><div class="fill" style="width:${pct}%"></div></div>
+<button class="smallBtn gray" onclick="event.stopPropagation();editVodaNum(${i})">✏️</button>
+<button class="smallBtn red" onclick="event.stopPropagation();delVodaNum(${i})">🗑️</button>
+</div>`;
+}).join('')+'</div>';
+}
 function buildWallets(){
 var html='';for(var k in state.treas)html+=`<div class="wallet"><div><b>${state.walletNames[k]||k}</b></div><div><b>${(state.treas[k]||0).toLocaleString()} ج</b> <button class="smallBtn gray" onclick="editWalletStart('${k}')">تعديل ✏️</button></div></div>`;$('wallets').innerHTML=html;
 var opts='';for(var k in state.treas)opts+=`<option value="${k}">${state.walletNames[k]||k}</option>`;$('wSel')&&($('wSel').innerHTML=opts);$('saleWallet').innerHTML=opts;
@@ -294,8 +330,16 @@ if(key==='vodafone'){
 if(!state.vodaNumbers.length)return alert('ضيف رقم فودافون الأول');
 var cur=state.vodaNumbers[state.vodaSel],amt=+$('vodaAmt').value||0,cashAmt=+$('vodaCash').value||0,note=$('vodaNote').value;
 if(!amt)return alert('اكتب مبلغ فودافون');
-if(type=='in'){cur.bal=(+cur.bal||0)+amt;state.treas.cash-=cashAmt;state.logs.push({text:`إيداع ${amt}ج فودافون ${cur.name} ${cur.phone} - خرج كاش ${cashAmt}ج - ${note}`,cls:'log-sale',time:nowStr()});}
-else{cur.bal=(+cur.bal||0)-amt;state.treas.cash+=cashAmt;state.logs.push({text:`سحب ${amt}ج فودافون ${cur.name} ${cur.phone} - دخل كاش ${cashAmt}ج - ${note}`,cls:'log-exp',time:nowStr()});}
+if(type=='in'){
+if((cur.dayIn||0)+amt>60000) return alert('⚠️ الخط ده عدى 60 ألف دخول النهاردة - فاضل: '+(60000-(cur.dayIn||0)).toLocaleString());
+if(((cur.monthIn||0)+(cur.monthOut||0))+amt>200000) return alert('⚠️ الخط ده عدى 200 ألف في الشهر');
+cur.bal=(+cur.bal||0)+amt;cur.dayIn=(cur.dayIn||0)+amt;cur.monthIn=(cur.monthIn||0)+amt;cur.lastDay=todayKey();cur.lastMonth=new Date().getFullYear()+'-'+(new Date().getMonth()+1);state.treas.cash-=cashAmt;state.logs.push({text:`إيداع ${amt}ج فودافون ${cur.name} ${cur.phone} - خرج كاش ${cashAmt}ج - ${note}`,cls:'log-sale',time:nowStr()});
+}
+else{
+if((cur.dayOut||0)+amt>60000) return alert('⚠️ الخط ده عدى 60 ألف خروج النهاردة - فاضل: '+(60000-(cur.dayOut||0)).toLocaleString());
+if(((cur.monthIn||0)+(cur.monthOut||0))+amt>200000) return alert('⚠️ الخط ده عدى 200 ألف في الشهر');
+cur.bal=(+cur.bal||0)-amt;cur.dayOut=(cur.dayOut||0)+amt;cur.monthOut=(cur.monthOut||0)+amt;cur.lastDay=todayKey();cur.lastMonth=new Date().getFullYear()+'-'+(new Date().getMonth()+1);state.treas.cash+=cashAmt;state.logs.push({text:`سحب ${amt}ج فودافون ${cur.name} ${cur.phone} - دخل كاش ${cashAmt}ج - ${note}`,cls:'log-exp',time:nowStr()});
+}
 $('vodaAmt').value='';$('vodaCash').value='';$('vodaNote').value='';save();alert('اتسجل ✅ على '+cur.name);return;
 }
 var amt=+$('instaAmt').value||0,cashAmt=+$('instaCash').value||0,note=$('instaNote').value;
@@ -316,6 +360,11 @@ $(key+'Amt').value='';$(key+'Cash').value='';$(key+'Note').value='';save();alert
 }
 function addSale(){var amt=+$('saleAmt').value||0,w=$('saleWallet').value;if(!amt)return alert('اكتب المبلغ');if(w==='vodafone'){alert('روح صفحة فودافون بالأرقام');showPage('voda');return;}state.treas[w]+=amt;state.logs.push({text:`${$('saleType').value}: ${$('saleDesc').value} - ${amt}ج`,cls:'log-sale',time:nowStr()});$('saleDesc').value='';$('saleAmt').value='';save();alert('اتسجل ✅');}
 function addExpense(){var amt=+$('saleAmt').value||0,w=$('saleWallet').value;if(!amt)return;state.treas[w]-=amt;state.logs.push({text:`مصروف: ${$('saleDesc').value} - ${amt}ج`,cls:'log-exp',time:nowStr()});$('saleDesc').value='';$('saleAmt').value='';save();}
+function printMaintSticker(m){
+var w=window.open('','','width=300,height=350');
+w.document.write(`<html dir="rtl"><head><meta charset="utf-8"><style>*{margin:0;padding:0}body{font-family:Arial}.st{width:58mm;padding:2mm}h2{text-align:center;font-size:13px;border-bottom:1px solid #000;padding-bottom:2px}.row{font-size:12px;padding:2px 0;border-bottom:1px dashed #000;line-height:1.4}.row b{font-size:13px}.foot{text-align:center;font-size:10px;margin-top:2px}button{margin:8px;padding:8px 16px}@media print{button{display:none}body{margin:0}}</style></head><body><div class="st"><h2>🏪 التوكيل</h2><div class="row">👤 ${m.name}</div><div class="row">📱 <b dir="ltr">${m.phone}</b></div><div class="row">📱 ${m.dev}</div><div class="row">⚠️ ${m.prob}</div><div class="row">💰 التكلفة: <b>${m.price} ج</b><br>مدفوع: ${m.paid} ج - باقي: ${m.price-m.paid} ج</div><div class="row">🕒 ${m.time}</div><div class="foot">01000074789</div></div><br><button onclick="print()">🖨️ اطبع</button></body></html>`);
+w.document.close();
+}
 function addMaint(){
 var n=$('mName').value.trim(),m=$('mPhone').value.trim(),dev=$('mDev').value.trim(),prob=$('mProb').value.trim(),price=+$('mPrice').value||0,paid=+$('mPaid').value||0;
 if(!n||!dev)return alert('اكتب اسم العميل والجهاز');
@@ -327,9 +376,10 @@ if(paid>0){state.treas.cash+=paid;state.logs.push({text:`🔧 مقدم صيان�
 $('mName').value='';$('mPhone').value='';$('mDev').value='';$('mProb').value='';$('mPrice').value='';$('mPaid').value='';
 save();
 sendTelegram(buildMaintMsg(newM));
-alert('اتحفظ الجهاز ✅ + العميل اتحفظ ✅ + تيليجرام بعت لصاحب المحل لوحده ✅');
+printMaintSticker(newM);
+alert('اتحفظ الجهاز ✅ + الاستيكر هيتطبع ✅ + تيليجرام بعت لوحده ✅');
 }
-function renderMaint(){$('maintList').innerHTML=state.maint.map((m,i)=>`<div class="wallet"><div><b>${m.dev}</b> - ${m.name} - ${m.phone}<br><span class="small">${m.prob} | السعر ${m.price}ج | مدفوع ${m.paid}ج | باقي ${m.price-m.paid}ج | ${m.done?'✅ تم':'⏳ صيانة'}</span></div><div><button class="smallBtn green" onclick="doneMaint(${i})">تم ✅</button><button class="smallBtn red" onclick="delMaint(${i})">حذف</button></div></div>`).join('')||'مفيش أجهزة';}
+function renderMaint(){$('maintList').innerHTML=state.maint.map((m,i)=>`<div class="wallet"><div><b>${m.dev}</b> - ${m.name} - ${m.phone}<br><span class="small">${m.prob} | السعر ${m.price}ج | مدفوع ${m.paid}ج | باقي ${m.price-m.paid}ج | ${m.done?'✅ تم':'⏳ صيانة'}</span></div><div><button class="smallBtn green" onclick="doneMaint(${i})">تم ✅</button><button class="smallBtn dark" onclick="printMaintSticker(state.maint[${i}])">استيكر 🖨️</button><button class="smallBtn red" onclick="delMaint(${i})">حذف</button></div></div>`).join('')||'مفيش أجهزة';}
 function doneMaint(i){var m=state.maint[i];if(m.done)return;var rest=m.price-m.paid;if(rest>0){state.treas.cash+=rest;state.logs.push({text:`تسليم صيانة: ${m.dev} - ${m.name} - باقي ${rest}ج`,cls:'log-sale',time:nowStr()});}m.done=true;save();sendTelegram('✅ تم تسليم صيانة\n'+m.dev+' - '+m.name+' - باقي '+rest+' ج');alert('اتسلم ✅');}
 function delMaint(i){if(confirm('هتمسح؟')){state.maint.splice(i,1);save();}}
 function renderLogs(){var q=($('logSearch').value||'').toLowerCase();var list=[...state.logs].reverse();if(q)list=list.filter(l=>l.text.toLowerCase().includes(q));$('logs').innerHTML=list.map(l=>`<div class="log ${l.cls}">${l.text}<br><span class="small">${l.time}</span></div>`).join('')||'مفيش حركات';$('homeLogs').innerHTML=[...state.logs].reverse().slice(0,5).map(l=>`<div class="log ${l.cls}">${l.text}</div>`).join('')||'مفيش حركات';}
