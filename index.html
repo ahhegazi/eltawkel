@@ -397,6 +397,23 @@ function printBarcode(i){var it=state.inv[i],code=invCode(it,i),w=window.open(''
 function printAllBarcodes(){if(!state.inv.length)return alert('المخزون فاضي');var w=window.open('','','width=700,height=600');w.document.write(`<html dir="rtl"><head><meta charset="utf-8"><script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"><\/script></head><body style="font-family:Arial;text-align:center"><button onclick="print()">اطبع الكل</button><br>${state.inv.map((it,i)=>`<div style="border:1px dashed #000;padding:10px;margin:10px;display:inline-block;width:280px"><b>${it.name}</b><br>${it.sell} ج<br><svg id="bc${i}"></svg></div>`).join('')}<script>${state.inv.map((it,i)=>`JsBarcode("#bc${i}","${invCode(it,i)}",{format:"CODE128",width:1.5,height:60,displayValue:true});`).join('')}<\/script></body></html>`);w.document.close();}
 function renderInv(){var q=($('invSearch').value||'').toLowerCase(),f=$('invFilter').value,list=state.inv.map((it,i)=>({...it,idx:i}));if(f=='low')list=list.filter(x=>x.qty>0&&x.qty<3);if(f=='out')list=list.filter(x=>x.qty<=0);if(['موبايل جديد','موبايل مستعمل','اكسسوار'].includes(f))list=list.filter(x=>x.cat===f);if(q)list=list.filter(x=>(x.name+' '+x.cat+' '+(x.serial||'')).toLowerCase().includes(q));var buy=state.inv.reduce((s,it)=>s+it.qty*it.buy,0),sell=state.inv.reduce((s,it)=>s+it.qty*it.sell,0);$('invTotal').innerText='شراء: '+buy.toLocaleString()+' ج | بيع: '+sell.toLocaleString()+' ج | مكسب: '+(sell-buy).toLocaleString()+' ج';$('invCounts').innerText='جديد: '+state.inv.filter(x=>x.cat=='موبايل جديد').reduce((s,x)=>s+x.qty,0)+' | مستعمل: '+state.inv.filter(x=>x.cat=='موبايل مستعمل').reduce((s,x)=>s+x.qty,0)+' | اكسسوار: '+state.inv.filter(x=>x.cat=='اكسسوار').reduce((s,x)=>s+x.qty,0);$('invList').innerHTML=list.map(it=>`<div style="border:2px solid #e2e8f0;border-radius:12px;padding:10px;margin:6px 0"><b>${it.name}</b> - ${it.cat} - ${it.qty} قطعة<br><span class="small">شراء ${it.buy} - بيع ${it.sell} - كود ${invCode(it,it.idx)}</span><br><svg id="invbc${it.idx}"></svg><div class="flex"><button class="smallBtn green" onclick="sellInv(${it.idx})">بيع 🛒</button><button class="smallBtn dark" onclick="printBarcode(${it.idx})">باركود 🖨️</button><button class="smallBtn teal" onclick="editInv(${it.idx})">تعديل ✏️</button><button class="smallBtn red" onclick="deleteInv(${it.idx})">حذف</button></div></div>`).join('')||'مفيش أصناف';setTimeout(()=>{if(window.JsBarcode)list.forEach(it=>{try{JsBarcode('#invbc'+it.idx,invCode(it,it.idx),{format:'CODE128',width:1.4,height:40,displayValue:false});}catch(e){}});},50);}
 function render(){fixState();buildWallets();renderMaint();renderLogs();renderInv();var sale=0,exp=0;state.logs.forEach(l=>{var m=l.text.match(/(\d+)ج/);if(l.cls=='log-sale'&&m)sale+=+m[1];if(l.cls=='log-exp'&&m)exp+=+m[1];});$('hSale').innerText=sale.toLocaleString()+' ج';$('hExp').innerText=exp.toLocaleString()+' ج';}
+// Enter ينقل للخانة اللي بعدها
+document.addEventListener('keydown',function(e){
+if(e.key!=='Enter') return;
+var el=e.target;
+if(el.tagName!=='INPUT'&&el.tagName!=='SELECT') return;
+e.preventDefault();
+var card=el.closest('.card')||document;
+var inputs=[...card.querySelectorAll('input:not([type=hidden]),select')].filter(x=>x.offsetParent!==null);
+var idx=inputs.indexOf(el);
+if(idx>=0 && idx<inputs.length-1){
+inputs[idx+1].focus();
+if(inputs[idx+1].select) inputs[idx+1].select();
+}else{
+var btn=card.querySelector('button.teal,button.green');
+if(btn) btn.click();
+}
+});
 render();
 </script>
 </body>
