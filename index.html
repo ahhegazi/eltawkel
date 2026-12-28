@@ -15,7 +15,7 @@ header h1{margin:0;font-size:20px}header p{margin:2px 0 0;color:#cbd5e1;font-siz
 .card{background:#fff;border-radius:14px;padding:12px;margin:10px 0;box-shadow:0 2px 8px #0001}
 h2{margin:0 0 8px;font-size:18px}.small{font-size:12px;color:#64748b}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}.flex{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-input,select{flex:1;min-width:140px;padding:11px;border:2px solid #e2e8f0;border-radius:10px;font-size:15px;font-family:Arial}
+input,select,textarea{flex:1;min-width:140px;padding:11px;border:2px solid #e2e8f0;border-radius:10px;font-size:15px;font-family:Arial}
 input:focus,select:focus{border-color:#0d9488;outline:none;background:#f0fdfa}
 button{border:0;padding:12px 14px;border-radius:10px;font-weight:900;cursor:pointer;font-size:15px}
 .teal{background:#0d9488;color:#fff}.green{background:#16a34a;color:#fff}.red{background:#dc2626;color:#fff}.dark{background:#0f172a;color:#fff}.gray{background:#e2e8f0}.orange{background:#f97316;color:#fff}.purple{background:#7c3aed;color:#fff}
@@ -23,9 +23,6 @@ button{border:0;padding:12px 14px;border-radius:10px;font-weight:900;cursor:poin
 .badge{background:#e0f2fe;padding:2px 8px;border-radius:20px;font-size:12px}
 .sectionTitle{background:#0f172a;color:#fff;padding:10px;border-radius:10px;margin:18px 0 6px;font-weight:900}
 .wallet{display:flex;justify-content:space-between;align-items:center;background:#f8fafc;border:2px solid #e2e8f0;border-radius:12px;padding:10px;margin:6px 0}
-.bigWallet{border:3px solid #0f172a;border-radius:14px;padding:12px;margin:8px 0;background:#fff}
-.bigWallet.cash{border-color:#16a34a;background:#f0fdf4}
-.bigWallet.insta{border-color:#7c3aed;background:#f5f3ff}
 .log{border-bottom:1px solid #eee;padding:8px 0;font-size:14px}.log-sale{border-right:4px solid #16a34a;padding-right:6px}.log-exp{border-right:4px solid #dc2626;padding-right:6px}
 .online{color:#4ade80}.hidden{display:none!important}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{background:#f8fafc;border-radius:12px;padding:10px;text-align:center}.stat b{font-size:20px;display:block}
@@ -34,12 +31,14 @@ button{border:0;padding:12px 14px;border-radius:10px;font-weight:900;cursor:poin
 <body>
 <header><h1>🏪 التوكيل - ELTAWKEEL</h1><p>● <span class="online">متصل أون لاين</span> - <span id="who"></span> - <span id="today"></span></p></header>
 <div class="wrap">
+
 <div class="card" id="loginCard">
 <h2>🔐 تسجيل دخول</h2>
 <div class="row"><input id="lu" placeholder="اسم المستخدم"><input id="lp" type="password" placeholder="الباسورد"></div>
 <button class="teal" style="width:100%" onclick="doLogin()">دخول ✅</button>
-<p class="small">ahmed / 1234 - mahmoud / 1234 - abdo / 1234</p>
+<p class="small">ahmed / 1234 - mahmoud / 1234 - abdo / 1234 - غير الباسورد بعد أول دخول من الإعدادات</p>
 </div>
+
 <div id="app" class="hidden">
 <div class="grid">
 <div class="stat">إجمالي الخزن<b id="sTotal">0</b></div>
@@ -48,21 +47,8 @@ button{border:0;padding:12px 14px;border-radius:10px;font-weight:900;cursor:poin
 <div class="stat">صافي اليوم<b id="sNet">0</b></div>
 </div>
 
-<div class="sectionTitle">💰 الكاش والانستاباي - إيداع وسحب كل واحد لوحده</div>
+<div class="sectionTitle">💰 الخزن والمحافظ</div>
 <div class="card">
-<!-- الكاش لوحده -->
-<div class="bigWallet cash">
-<div class="flex" style="justify-content:space-between"><b style="font-size:18px">💵 الدرج - كاش</b><b style="font-size:22px" id="cashBal">0 ج</b></div>
-<div class="row"><input id="cashAmt" type="number" placeholder="المبلغ - كاش" enterkeyhint="done"><input id="cashNote" placeholder="ملاحظة - اختياري"></div>
-<div class="row"><button class="green" style="flex:1" onclick="cashMove('in')">+ إيداع كاش ✅</button><button class="red" style="flex:1" onclick="cashMove('out')">- سحب كاش ❌</button><button class="gray smallBtn" onclick="editWalletStart('cash')">تعديل رصيد الكاش ✏️</button></div>
-</div>
-<!-- الانستاباي لوحده -->
-<div class="bigWallet insta">
-<div class="flex" style="justify-content:space-between"><b style="font-size:18px">🏦 انستاباي</b><b style="font-size:22px" id="instaBal">0 ج</b></div>
-<div class="row"><input id="instaAmt" type="number" placeholder="المبلغ - انستاباي" enterkeyhint="done"><input id="instaNote" placeholder="ملاحظة - اختياري"></div>
-<div class="row"><button class="green" style="flex:1" onclick="instaMove('in')">+ إيداع انستاباي ✅</button><button class="red" style="flex:1" onclick="instaMove('out')">- سحب انستاباي ❌</button><button class="gray smallBtn" onclick="editWalletStart('instapay')">تعديل رصيد انستاباي ✏️</button></div>
-</div>
-<!-- باقي المحافظ -->
 <div id="wallets"></div>
 <div class="row"><select id="wSel"></select><input id="wAmt" type="number" placeholder="المبلغ"><input id="wNote" placeholder="ملاحظة"></div>
 <div class="row"><button class="green" onclick="walletMove('in')">+ إيداع</button><button class="red" onclick="walletMove('out')">- سحب / مصروف</button><button class="dark" onclick="walletTransfer()">↔ تحويل لمحفظة تانية</button></div>
@@ -74,17 +60,20 @@ button{border:0;padding:12px 14px;border-radius:10px;font-weight:900;cursor:poin
 <div class="row"><select id="saleType"><option value="بيع اكسسوار">بيع اكسسوار</option><option value="بيع موبايل">بيع موبايل</option><option value="صيانة">صيانة</option><option value="شحن / فودافون كاش">شحن / فودافون كاش</option><option value="انستاباي">انستاباي</option><option value="أخرى">أخرى</option></select><input id="saleDesc" placeholder="التفاصيل - مثال: جراب A15"><input id="saleAmt" type="number" placeholder="المبلغ"></div>
 <div class="row"><select id="saleWallet"></select><button class="green" onclick="addSale()">تسجيل بيع / تحصيل ✅</button><button class="red" onclick="addExpense()">تسجيل مصروف ❌</button></div>
 </div>
+
 <div class="sectionTitle">🔧 الصيانة</div>
 <div class="card">
-<div class="row"><input id="mName" placeholder="اسم العميل"><input id="mPhone" placeholder="رقم العميل"><input id="mDev" placeholder="نوع الجهاز"></div>
+<div class="row"><input id="mName" placeholder="اسم العميل"><input id="mPhone" placeholder="رقم العميل"><input id="mDev" placeholder="نوع الجهاز - مثال: Samsung A15"></div>
 <div class="row"><input id="mProb" placeholder="العطل"><input id="mPrice" type="number" placeholder="السعر المتفق عليه"><input id="mPaid" type="number" placeholder="المدفوع مقدم"></div>
 <button class="teal" onclick="addMaint()">+ إضافة جهاز صيانة ✅</button>
 <div id="maintList"></div>
 </div>
+
 <div class="sectionTitle">📦 المخزون - موبايلات واكسسوار</div>
 <div class="card">
+<p class="small">جديد / مستعمل / اكسسوار - البيع بينقص العدد لوحده، وبيسجل حركة في الحركات. دوس Enter للتنقل بين الخانات.</p>
 <div style="background:#f8fafc;border-radius:10px;padding:10px;text-align:center;margin-bottom:10px"><b id="invTotal"></b><br><span class="small" id="invCounts"></span></div>
-<div class="row"><select id="invCat"><option value="موبايل جديد">📱 موبايل جديد</option><option value="موبايل مستعمل">📱 موبايل مستعمل</option><option value="اكسسوار">🎧 اكسسوار</option></select><input id="invName" placeholder="اسم الصنف"></div>
+<div class="row"><select id="invCat"><option value="موبايل جديد">📱 موبايل جديد</option><option value="موبايل مستعمل">📱 موبايل مستعمل</option><option value="اكسسوار">🎧 اكسسوار</option></select><input id="invName" placeholder="اسم الصنف - مثال: Samsung A15 / جراب / شاحن"></div>
 <div class="row"><input id="invQty" type="number" placeholder="عدد القطع"><input id="invBuy" type="number" placeholder="سعر الشراء - للقطعة"><input id="invSell" type="number" placeholder="سعر البيع - للقطعة"></div>
 <input id="invSerial" placeholder="السيريال / IMEI - اختياري">
 <div class="row"><button class="teal" onclick="addInv()">+ إضافة للمخزون ✅</button><button class="gray hidden" id="cancelEditInvBtn" onclick="cancelEditInv()">إلغاء التعديل</button></div>
@@ -92,20 +81,23 @@ button{border:0;padding:12px 14px;border-radius:10px;font-weight:900;cursor:poin
 <button class="dark" onclick="printAllBarcodes()" style="margin-bottom:8px;width:100%">🖨️ طباعة باركود لكل المخزون</button>
 <div id="invList"></div>
 </div>
+
 <div class="sectionTitle">📋 حركات اليوم / كل الحركات</div>
 <div class="card">
 <div class="row"><input id="logSearch" placeholder="🔍 ابحث في الحركات" oninput="renderLogs()"><button class="dark" onclick="exportLogs()">📤 تصدير / نسخ الحركات</button><button class="red" onclick="clearToday()">🗑️ مسح حركات اليوم</button></div>
 <div id="logs"></div>
 </div>
+
 <div class="sectionTitle">⚙️ الإعدادات</div>
 <div class="card">
 <div class="row"><input id="newPass" type="password" placeholder="باسورد جديد"><button class="teal" onclick="changePass()">غير باسوردي</button></div>
 <div class="row"><input id="restoreInput" placeholder="الصق هنا النسخة الاحتياطية القديمة لاسترجاع الأرصدة"><button class="purple" onclick="restoreBackup()">♻️ استرجاع النسخة</button></div>
 <div class="row"><button class="orange" onclick="backup()">💾 نسخة احتياطية</button><button class="purple" onclick="resetAll()">♻️ تصفير اليوم - الأرصدة تفضل</button><button class="red" onclick="logout()">خروج</button></div>
-<p class="small">لو الأرصدة رجعت صفر، الصق النسخة الاحتياطية اللي خدتها فوق ودوس استرجاع، هترجع زي ما كانت.</p>
+<p class="small">لو حصلت مشكلة في المزامنة: افتح الإعدادات > اعمل نسخة احتياطية الأول، وبعدين حدث الصفحة.</p>
 </div>
 </div>
 </div>
+
 <script>
 var firebaseConfig={apiKey:"AIzaSyB-EXAMPLE",authDomain:"eltawkel.firebaseapp.com",databaseURL:"https://eltawkel-default-rtdb.firebaseio.com",projectId:"eltawkel"};
 try{firebase.initializeApp(firebaseConfig);}catch(e){}
@@ -116,11 +108,10 @@ var state=JSON.parse(JSON.stringify(defaultState));
 var currentUser=null; var editingInv=-1; var savedWSel='cash'; var savedSaleWallet='cash';
 function nowStr(){return new Date().toLocaleString('ar-EG');}
 function todayStr(){return new Date().toLocaleDateString('ar-EG');}
-function fixState(){if(!state.treas)state.treas={};if(!Array.isArray(state.logs))state.logs=[];if(!Array.isArray(state.maint))state.maint=[];if(!Array.isArray(state.inv))state.inv=[];if(!state.users)state.users={ahmed:'1234',mahmoud:'1234',abdo:'1234'};if(!state.walletNames)state.walletNames=defaultState.walletNames;if(state.treas.cash==null)state.treas.cash=0;if(state.treas.instapay==null)state.treas.instapay=0;}
+function fixState(){if(!state.treas)state.treas={};if(!Array.isArray(state.logs))state.logs=[];if(!Array.isArray(state.maint))state.maint=[];if(!Array.isArray(state.inv))state.inv=[];if(!state.users)state.users={ahmed:'1234',mahmoud:'1234',abdo:'1234'};if(!state.walletNames)state.walletNames=defaultState.walletNames;}
 function save(){fixState();localStorage.setItem('eltawkel_v2',JSON.stringify(state));if(db&&currentUser){db.ref('shop').set(state);}render();}
 function loadLocal(){try{var s=JSON.parse(localStorage.getItem('eltawkel_v2'));if(s&&s.treas){state=s;fixState();}}catch(e){}}
 loadLocal();
-// مهم: لو المزامنة جاية فاضية، متصفرش اللي عندك
 if(db){db.ref('shop').on('value',snap=>{var v=snap.val();if(v&&v.treas&&Object.keys(v.treas).length){state=v;fixState();if(currentUser)render();}});}
 $('today').innerText=todayStr();
 function doLogin(){var u=$('lu').value.trim().toLowerCase(),p=$('lp').value;fixState();if(state.users[u]&&state.users[u]==p){currentUser=u;$('loginCard').classList.add('hidden');$('app').classList.remove('hidden');$('who').innerText='أهلا '+u;render();}else alert('اسم المستخدم أو الباسورد غلط');}
@@ -128,41 +119,15 @@ function logout(){currentUser=null;$('loginCard').classList.remove('hidden');$('
 function changePass(){var np=$('newPass').value;if(np.length<3)return alert('الباسورد قصير');state.users[currentUser]=np;$('newPass').value='';save();alert('اتغير الباسورد ✅');}
 function restoreBackup(){var t=$('restoreInput').value.trim();if(!t)return alert('الصق النسخة الأول');try{var s=JSON.parse(t);state=s;fixState();save();$('restoreInput').value='';alert('رجعت الأرصدة والمخزون ✅');}catch(e){alert('النسخة مش سليمة');}}
 function buildWallets(){
-// احفظ الاختيار الحالي قبل ما نبني القايمة، عشان ميرجعش لكاش لوحده
 if($('wSel')&&$('wSel').value) savedWSel=$('wSel').value;
 if($('saleWallet')&&$('saleWallet').value) savedSaleWallet=$('saleWallet').value;
-var html='';
-for(var k in state.treas){
-if(k==='cash'||k==='instapay') continue; // الكاش والانستاباي ليهم كروت لوحدهم فوق
-html+=`<div class="wallet"><div><b>${state.walletNames[k]||k}</b></div><div><b>${(state.treas[k]||0).toLocaleString()} ج</b> <button class="smallBtn gray" onclick="editWalletStart('${k}')">تعديل البداية ✏️</button></div></div>`;
-}
-$('wallets').innerHTML=html;
-var opts='';for(var k in state.treas)opts+=`<option value="${k}">${state.walletNames[k]||k}</option>`;
-$('wSel').innerHTML=opts;$('saleWallet').innerHTML=opts;
+var html='';for(var k in state.treas){html+=`<div class="wallet"><div><b>${state.walletNames[k]||k}</b></div><div><b>${(state.treas[k]||0).toLocaleString()} ج</b> <button class="smallBtn gray" onclick="editWalletStart('${k}')">تعديل البداية ✏️</button></div></div>`;} $('wallets').innerHTML=html;var opts='';for(var k in state.treas)opts+=`<option value="${k}">${state.walletNames[k]||k}</option>`;$('wSel').innerHTML=opts;$('saleWallet').innerHTML=opts;
 if(state.treas.hasOwnProperty(savedWSel)) $('wSel').value=savedWSel;
 if(state.treas.hasOwnProperty(savedSaleWallet)) $('saleWallet').value=savedSaleWallet;
-$('cashBal').innerText=(state.treas.cash||0).toLocaleString()+' ج';
-$('instaBal').innerText=(state.treas.instapay||0).toLocaleString()+' ج';
 }
 function editWalletStart(k){var v=prompt('عدل رصيد البداية لـ '+(state.walletNames[k]||k),state.treas[k]);if(v===null)return;state.treas[k]=+v||0;save();}
 function addWallet(){var n=$('newWalletName').value.trim();if(!n)return alert('اكتب اسم المحفظة');var key='w'+Date.now();state.treas[key]=0;state.walletNames[key]=n;$('newWalletName').value='';save();alert('اتضافت ✅');}
-// ===== الكاش لوحده - إيداع وسحب =====
-function cashMove(type){
-var amt=+$('cashAmt').value||0, note=$('cashNote').value;
-if(!amt) return alert('اكتب مبلغ الكاش');
-if(type=='in'){state.treas.cash+=amt;state.logs.push({text:`إيداع ${amt}ج في 💵 الدرج - كاش - ${note}`,cls:'log-sale',time:nowStr()});}
-else{state.treas.cash-=amt;state.logs.push({text:`سحب ${amt}ج من 💵 الدرج - كاش - ${note}`,cls:'log-exp',time:nowStr()});}
-$('cashAmt').value='';$('cashNote').value='';save();setTimeout(function(){$('cashAmt').focus();},200);alert('اتسجل ✅ - رصيد الكاش دلوقتي: '+(state.treas.cash).toLocaleString()+' ج');
-}
-// ===== الانستاباي لوحده - إيداع وسحب =====
-function instaMove(type){
-var amt=+$('instaAmt').value||0, note=$('instaNote').value;
-if(!amt) return alert('اكتب مبلغ الانستاباي');
-if(type=='in'){state.treas.instapay+=amt;state.logs.push({text:`إيداع ${amt}ج في 🏦 انستاباي - ${note}`,cls:'log-sale',time:nowStr()});}
-else{state.treas.instapay-=amt;state.logs.push({text:`سحب ${amt}ج من 🏦 انستاباي - ${note}`,cls:'log-exp',time:nowStr()});}
-$('instaAmt').value='';$('instaNote').value='';save();setTimeout(function(){$('instaAmt').focus();},200);alert('اتسجل ✅ - رصيد انستاباي دلوقتي: '+(state.treas.instapay).toLocaleString()+' ج');
-}
-function walletMove(type){var k=$('wSel').value,amt=+$('wAmt').value||0,note=$('wNote').value;if(!amt)return alert('اكتب المبلغ');savedWSel=k;if(type=='in'){state.treas[k]+=amt;state.logs.push({text:`إيداع ${amt}ج في ${state.walletNames[k]} - ${note}`,cls:'log-sale',time:nowStr()});}else{state.treas[k]-=amt;state.logs.push({text:`سحب / مصروف ${amt}ج من ${state.walletNames[k]} - ${note}`,cls:'log-exp',time:nowStr()});}$('wAmt').value='';$('wNote').value='';save();alert('اتسجل ✅ في '+(state.walletNames[k]||k));}
+function walletMove(type){var k=$('wSel').value,amt=+$('wAmt').value||0,note=$('wNote').value;if(!amt)return alert('اكتب المبلغ');savedWSel=k;if(type=='in'){state.treas[k]+=amt;state.logs.push({text:`إيداع ${amt}ج في ${state.walletNames[k]} - ${note}`,cls:'log-sale',time:nowStr()});}else{state.treas[k]-=amt;state.logs.push({text:`سحب / مصروف ${amt}ج من ${state.walletNames[k]} - ${note}`,cls:'log-exp',time:nowStr()});}$('wAmt').value='';$('wNote').value='';save();setTimeout(function(){$('wAmt').focus();},200);alert('اتسجل ✅ في '+(state.walletNames[k]||k));}
 function walletTransfer(){var from=$('wSel').value,amt=+$('wAmt').value||0;var to=prompt('حول من '+(state.walletNames[from])+' لمين؟\nاكتب: cash = الدرج , vodafone = فودافون , instapay = انستاباي');if(!to)return;if(!state.treas.hasOwnProperty(to))return alert('اسم المحفظة غلط');if(!amt)return alert('اكتب المبلغ');state.treas[from]-=amt;state.treas[to]+=amt;state.logs.push({text:`تحويل ${amt}ج من ${state.walletNames[from]} لـ ${state.walletNames[to]}`,cls:'',time:nowStr()});$('wAmt').value='';save();}
 function addSale(){var t=$('saleType').value,d=$('saleDesc').value,amt=+$('saleAmt').value||0,w=$('saleWallet').value;if(!amt)return alert('اكتب المبلغ');savedSaleWallet=w;state.treas[w]+=amt;state.logs.push({text:`${t}: ${d} - ${amt}ج - (+ ${state.walletNames[w]})`,cls:'log-sale',time:nowStr()});$('saleDesc').value='';$('saleAmt').value='';save();alert('اتسجل ✅');}
 function addExpense(){var d=$('saleDesc').value,amt=+$('saleAmt').value||0,w=$('saleWallet').value;if(!amt)return alert('اكتب المبلغ');savedSaleWallet=w;state.treas[w]-=amt;state.logs.push({text:`مصروف: ${d} - ${amt}ج - (- ${state.walletNames[w]})`,cls:'log-exp',time:nowStr()});$('saleDesc').value='';$('saleAmt').value='';save();alert('اتسجل ✅');}
@@ -171,7 +136,7 @@ function renderMaint(){$('maintList').innerHTML=state.maint.map((m,i)=>`<div cla
 function doneMaint(i){var m=state.maint[i];if(m.done)return;var rest=m.price-m.paid;if(rest>0){state.treas.cash+=rest;state.logs.push({text:`تسليم صيانة: ${m.dev} - ${m.name} - باقي ${rest}ج - (+ الدرج)`,cls:'log-sale',time:nowStr()});}m.done=true;save();alert('اتسلم ✅');}
 function delMaint(i){if(confirm('هتمسح الجهاز؟')){state.maint.splice(i,1);save();}}
 function renderLogs(){var q=($('logSearch').value||'').toLowerCase();var list=[...state.logs].reverse();if(q)list=list.filter(l=>l.text.toLowerCase().includes(q));$('logs').innerHTML=list.map(l=>`<div class="log ${l.cls}">${l.text}<br><span class="small">${l.time}</span></div>`).join('')||'مفيش حركات';}
-function exportLogs(){var t=state.logs.map(l=>l.time+' - '+l.text).join('\n');navigator.clipboard.writeText(t);alert('اتنسخت الحركات ✅');}
+function exportLogs(){var t=state.logs.map(l=>l.time+' - '+l.text).join('\n');navigator.clipboard.writeText(t);alert('اتنسخت الحركات ✅ - الصقها في واتساب');}
 function clearToday(){if(confirm('هتمسح كل حركات اليوم؟ الأرصدة مش هتتغير')){state.logs=[];save();}}
 function backup(){navigator.clipboard.writeText(JSON.stringify(state));alert('اتنسخت النسخة الاحتياطية ✅');}
 function resetAll(){if(confirm('هتصفر حركات اليوم بس؟')){state.logs=[];save();}}
@@ -183,10 +148,9 @@ function deleteInv(i){if(!confirm('هتمسح '+state.inv[i].name+' من الم�
 function sellInv(i){var it=state.inv[i];if(!it)return;if(it.qty<=0)return alert('⛔ الصنف ده خلص');var pay=prompt('بيع '+it.name+' - بكام؟ السعر: '+it.sell+' ج',''+it.sell);if(pay===null)return;var price=+pay||0;if(!price)return alert('اكتب السعر');it.qty-=1;state.treas.cash+=price;state.logs.push({text:`بيع من المخزون: ${it.name} - ${it.cat} - ${price}ج - كاش (+ الدرج) - باقي ${it.qty} قطعة`,cls:'log-sale',time:nowStr()});save();alert('اتباع ✅ - باقي '+it.qty+' قطعة');}
 function printBarcode(i){var it=state.inv[i];if(!it)return;var code=invCode(it,i);var w=window.open('','','width=400,height=380');w.document.write(`<html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>باركود - ${it.name}</title><script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"><\/script><style>body{font-family:Arial;text-align:center;padding:20px}h2{margin:5px}.price{font-size:22px;font-weight:900}button{padding:10px 20px;font-size:16px;margin-top:10px}</style></head><body><h2>التوكيل - ELTAWKEEL</h2><h2>${it.name}</h2><div>${it.cat}</div><div class="price">السعر: ${it.sell} ج</div><div>كود: ${code}</div><svg id="bc"></svg><br><button onclick="window.print()">🖨️ اطبع</button><script>JsBarcode("#bc","${code}",{format:"CODE128",width:2,height:80,displayValue:true,fontSize:18});<\/script></body></html>`);w.document.close();}
 function printAllBarcodes(){if(!state.inv.length)return alert('المخزون فاضي');var w=window.open('','','width=700,height=600');var items=state.inv.map((it,i)=>{var code=invCode(it,i);return `<div style="border:1px dashed #000;padding:10px;margin:10px;display:inline-block;width:280px;text-align:center"><b>${it.name}</b><br>${it.cat} - ${it.sell} ج<br><svg id="bc${i}"></svg><br>${code}</div>`;}).join('');w.document.write(`<html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>طباعة كل الباركود</title><script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"><\/script><style>body{font-family:Arial;text-align:center}button{padding:10px 20px;font-size:16px}</style></head><body><h2>التوكيل - باركود المخزون</h2><button onclick="window.print()">🖨️ اطبع الكل</button><br>${items}<script>${state.inv.map((it,i)=>`JsBarcode("#bc${i}","${invCode(it,i)}",{format:"CODE128",width:1.5,height:60,displayValue:true});`).join('')}<\/script></body></html>`);w.document.close();}
-function renderInv(){var q=(($('invSearch').value||'').trim().toLowerCase());var f=$('invFilter').value;var list=state.inv.map((it,i)=>({...it,idx:i}));if(f=='low')list=list.filter(x=>x.qty>0&&x.qty<3);if(f=='out')list=list.filter(x=>x.qty<=0);if(f=='موبايل جديد'||f=='موبايل مستعمل'||f=='اكسسوار')list=list.filter(x=>x.cat===f);if(q)list=list.filter(x=>(x.name+' '+x.cat+' '+(x.serial||'')).toLowerCase().includes(q));var totalVal=state.inv.reduce((s,it)=>s+(it.qty*it.buy),0);var totalSell=state.inv.reduce((s,it)=>s+(it.qty*it.sell),0);var newC=state.inv.filter(x=>x.cat=='موبايل جديد').reduce((s,x)=>s+x.qty,0);var usedC=state.inv.filter(x=>x.cat=='موبايل مستعمل').reduce((s,x)=>s+x.qty,0);var accC=state.inv.filter(x=>x.cat=='اكسسوار').reduce((s,x)=>s+x.qty,0);$('invTotal').innerText='قيمة المخزون شراء: '+totalVal.toLocaleString()+' ج | بيع: '+totalSell.toLocaleString()+' ج | مكسب متوقع: '+(totalSell-totalVal).toLocaleString()+' ج';$('invCounts').innerText=`📱 جديد: ${newC} قطعة | 📱 مستعمل: ${usedC} قطعة | 🎧 اكسسوار: ${accC} قطعة`;$('invList').innerHTML=list.map(it=>{var badge=it.qty<=0?'⛔ خلص':it.qty<3?'⚠️ قرب يخلص':'✅ متوفر';var bg=it.qty<=0?'#fef2f2':it.qty<3?'#fffbeb':'#f0fdf4';var code=invCode(it,it.idx);return `<div style="border:2px solid #e2e8f0;border-radius:12px;padding:10px;margin:6px 0;background:${bg}"><div class="flex" style="justify-content:space-between"><div><b>${it.name}</b> - <span class="badge">${it.cat}</span> - ${badge}<br><span class="small">السيريال: ${it.serial||'-'} | كود الباركود: <b>${code}</b> | شراء: ${it.buy} ج | بيع: ${it.sell} ج | مكسب القطعة: ${it.sell-it.buy} ج</span></div><div style="text-align:center"><b style="font-size:18px">${it.qty} قطعة</b><br><svg id="invbc${it.idx}"></svg></div></div><div class="flex" style="margin-top:8px"><button class="smallBtn green" onclick="sellInv(${it.idx})" ${it.qty<=0?'disabled':''}>بيع قطعة 🛒</button><button class="smallBtn dark" onclick="printBarcode(${it.idx})">🖨️ طباعة باركود</button><button class="smallBtn teal" onclick="editInv(${it.idx})">تعديل ✏️</button><button class="smallBtn red" onclick="deleteInv(${it.idx})">حذف 🗑️</button><button class="smallBtn dark" onclick="state.inv[${it.idx}].qty+=1;save()">+1 قطعة</button></div></div>`;}).join('')||'مفيش أصناف';setTimeout(()=>{if(window.JsBarcode){list.forEach(it=>{try{JsBarcode('#invbc'+it.idx,invCode(it,it.idx),{format:'CODE128',width:1.4,height:40,displayValue:false,margin:2});}catch(e){}});}},50);}
+function renderInv(){var q=(($('invSearch').value||'').trim().toLowerCase());var f=$('invFilter').value;var list=state.inv.map((it,i)=>({...it,idx:i}));if(f=='low')list=list.filter(x=>x.qty>0&&x.qty<3);if(f=='out')list=list.filter(x=>x.qty<=0);if(f=='موبايل جديد'||f=='موبايل مستعمل'||f=='اكسسوار')list=list.filter(x=>x.cat===f);if(q)list=list.filter(x=>(x.name+' '+x.cat+' '+(x.serial||'')).toLowerCase().includes(q));var totalVal=state.inv.reduce((s,it)=>s+(it.qty*it.buy),0);var totalSell=state.inv.reduce((s,it)=>s+(it.qty*it.sell),0);var newC=state.inv.filter(x=>x.cat=='موبايل جديد').reduce((s,x)=>s+x.qty,0);var usedC=state.inv.filter(x=>x.cat=='موبايل مستعمل').reduce((s,x)=>s+x.qty,0);var accC=state.inv.filter(x=>x.cat=='اكسسوار').reduce((s,x)=>s+x.qty,0);$('invTotal').innerText='قيمة المخزون شراء: '+totalVal.toLocaleString()+' ج | بيع: '+totalSell.toLocaleString()+' ج | مكسب متوقع: '+(totalSell-totalVal).toLocaleString()+' ج';$('invCounts').innerText=`📱 جديد: ${newC} قطعة | 📱 مستعمل: ${usedC} قطعة | 🎧 اكسسوار: ${accC} قطعة`;$('invList').innerHTML=list.map(it=>{var badge=it.qty<=0?'⛔ خلص':it.qty<3?'⚠️ قرب يخلص':'✅ متوفر';var bg=it.qty<=0?'#fef2f2':it.qty<3?'#fffbeb':'#f0fdf4';var code=invCode(it,it.idx);return `<div style="border:2px solid #e2e8f0;border-radius:12px;padding:10px;margin:6px 0;background:${bg}"><div class="flex" style="justify-content:space-between"><div><b>${it.name}</b> - <span class="badge">${it.cat}</span> - ${badge}<br><span class="small">السيريال: ${it.serial||'-'} | كود الباركود: <b>${code}</b> | شراء: ${it.buy} ج | بيع: ${it.sell} ج | مكسب القطعة: ${it.sell-it.buy} ج</span></div><div style="text-align:center"><b style="font-size:18px">${it.qty} قطعة</b><br><svg id="invbc${it.idx}"></svg></div></div><div class="flex" style="margin-top:8px"><button class="smallBtn green" onclick="sellInv(${it.idx})" ${it.qty<=0?'disabled':''}>بيع قطعة 🛒</button><button class="smallBtn dark" onclick="printBarcode(${it.idx})">🖨️ طباعة باركود</button><button class="smallBtn teal" onclick="editInv(${it.idx})">تعديل ✏️</button><button class="smallBtn red" onclick="deleteInv(${it.idx})">حذف 🗑️</button><button class="smallBtn dark" onclick="state.inv[${it.idx}].qty+=1;save()">+1 قطعة</button></div></div>`;}).join('')||'مفيش أصناف في القسم ده - ضيف أول صنف من فوق';setTimeout(()=>{if(window.JsBarcode){list.forEach(it=>{try{JsBarcode('#invbc'+it.idx,invCode(it,it.idx),{format:'CODE128',width:1.4,height:40,displayValue:false,margin:2});}catch(e){}});}},50);}
 function render(){fixState();buildWallets();renderMaint();renderLogs();renderInv();var total=Object.values(state.treas).reduce((a,b)=>a+b,0);$('sTotal').innerText=total.toLocaleString()+' ج';var sale=0,exp=0;state.logs.forEach(l=>{var m=l.text.match(/(\d+)ج/);if(l.cls=='log-sale'&&m)sale+=+m[1];if(l.cls=='log-exp'&&m)exp+=+m[1];});$('sSale').innerText=sale.toLocaleString()+' ج';$('sExp').innerText=exp.toLocaleString()+' ج';$('sNet').innerText=(sale-exp).toLocaleString()+' ج';}
-// Enter = روح للخانة اللي بعدها
-function moveNext(el){var card=el.closest('.card');if(!card)return;var fields=Array.from(card.querySelectorAll('input, select')).filter(f=>f.offsetParent!==null&&!f.disabled);var idx=fields.indexOf(el);var next=fields[idx+1];if(next){next.focus();try{if(next.select)next.select();}catch(e){}}else{var btn=card.querySelector('button.teal, button.green');if(btn)btn.click();}}
+function moveNext(el){var card=el.closest('.card');if(!card)return;var fields=Array.from(card.querySelectorAll('input, select')).filter(f=>f.offsetParent!==null&&!f.disabled&&f.type!=='hidden');var idx=fields.indexOf(el);var next=fields[idx+1];if(next){next.focus();try{if(next.select)next.select();}catch(e){}}else{var btn=card.querySelector('button.teal, button.green');if(btn)btn.click();}}
 document.addEventListener('keydown',function(e){if(e.key!=='Enter')return;var el=e.target;if(!el||(el.tagName!=='INPUT'&&el.tagName!=='SELECT'))return;if(el.id==='invSearch'||el.id==='logSearch'||el.id==='restoreInput')return;e.preventDefault();moveNext(el);});
 render();
 </script>
