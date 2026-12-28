@@ -161,7 +161,7 @@ button{border:0;padding:12px 14px;border-radius:10px;font-weight:900;cursor:poin
 <div id="page-maint" class="page">
 <div class="sectionTitle">🔧 الصيانة - بس</div>
 <div class="card">
-<p class="small">💡 ضغطة واحدة: يتحفظ الجهاز + العميل + تيليجرام يبعت لوحده + باركود الصيانة 38×25 يتطبع.</p>
+<p class="small">💡 ضغطة واحدة: يتحفظ الجهاز + العميل + تيليجرام يبعت لوحده + باركود الصيانة 38×25 يتطبع - وكل حركة بتتسجل بالتاريخ والساعة.</p>
 <div class="row"><input id="mName" placeholder="اسم العميل" list="custList"><input id="mPhone" placeholder="رقم العميل" list="custPhones"><input id="mDev" placeholder="نوع الجهاز"></div>
 <datalist id="custList"></datalist><datalist id="custPhones"></datalist>
 <div class="row"><input id="mProb" placeholder="العطل"><input id="mPrice" type="number" placeholder="السعر المتفق عليه"><input id="mPaid" type="number" placeholder="المدفوع مقدم"></div>
@@ -366,26 +366,28 @@ var w=window.open('','','width=300,height=220');
 w.document.write(`<html dir="ltr"><head><meta charset="utf-8"><script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"><\/script><style>
 @page{size:38mm 25mm;margin:0}
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial;width:38mm;height:25mm;overflow:hidden}
-.st{width:38mm;height:25mm;padding:0.5mm 1.5mm;text-align:center}
-.top{font-size:8px;font-weight:900;line-height:1.1}
-.name{font-size:9px;font-weight:900;white-space:nowrap;overflow:hidden;line-height:1.2}
-.line{font-size:8px;white-space:nowrap;overflow:hidden;line-height:1.2}
-svg{width:34mm;height:8mm;display:block;margin:0 auto}
-.code{font-size:7px;font-weight:900;line-height:1.1}
+body{font-family:'Arial Black',Arial,sans-serif;width:38mm;height:25mm;overflow:hidden;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.st{width:38mm;height:25mm;padding:0.8mm 1mm;text-align:center}
+.name{font-size:14px;font-weight:900;white-space:nowrap;overflow:hidden;line-height:1.3;color:#000}
+.prob{font-size:11px;font-weight:900;line-height:1.2;color:#000}
+.price{font-size:14px;font-weight:900;line-height:1.3;color:#000}
+.price b{font-size:15px}
+.time{font-size:10px;font-weight:900;line-height:1.2;color:#000}
+svg{width:30mm;height:5mm;display:block;margin:0 auto}
+.code{font-size:8px;font-weight:900;line-height:1.1;color:#000}
 button{margin-top:10px;padding:8px 16px}
 @media print{button{display:none} body{margin:0}}
 </style></head><body>
 <div class="st">
-<div class="top">ELTAWKEEL - التوكيل</div>
 <div class="name" dir="rtl">${m.name} - ${m.dev}</div>
-<div class="line" dir="rtl">${m.prob} - ${m.price} ج - باقي ${m.price-m.paid} ج</div>
-<div class="line" dir="rtl">🕒 ${m.time||''}</div>
+<div class="prob" dir="rtl">${m.prob}</div>
+<div class="price" dir="rtl">السعر: <b>${m.price} ج</b> - باقي: <b>${m.price-m.paid} ج</b></div>
+<div class="time" dir="rtl">${m.time||''}</div>
 <svg id="bc"></svg>
 <div class="code">${code} - ${m.phone}</div>
 </div>
 <button onclick="window.print()">🖨️ اطبع باركود</button>
-<script>JsBarcode("#bc","${code}",{format:"CODE128",width:1.2,height:22,displayValue:false,margin:0})<\/script>
+<script>JsBarcode("#bc","${code}",{format:"CODE128",width:1.1,height:14,displayValue:false,margin:0})<\/script>
 </body></html>`);
 w.document.close();
 }
@@ -393,19 +395,20 @@ function addMaint(){
 var n=$('mName').value.trim(),m=$('mPhone').value.trim(),dev=$('mDev').value.trim(),prob=$('mProb').value.trim(),price=+$('mPrice').value||0,paid=+$('mPaid').value||0;
 if(!n||!dev)return alert('اكتب اسم العميل والجهاز');
 saveCustomer(n,m);
-var newM={name:n,phone:m,dev:dev,prob:prob,price:price,paid:paid,done:false,time:nowStr(),day:todayKey(),code:'M'+String(state.maint.length+1).padStart(3,'0')};
+var t=nowStr();
+var newM={name:n,phone:m,dev:dev,prob:prob,price:price,paid:paid,done:false,time:t,day:todayKey(),code:'M'+String(state.maint.length+1).padStart(3,'0')};
 state.maint.push(newM);lastMaint=newM;
-state.logs.push({text:`🔧 استلام صيانة: ${dev} - ${n} - ${m} - ${prob} - السعر ${price}ج - مدفوع ${paid}ج - 🕒 ${newM.time}`,cls:'log-sale',time:nowStr()});
-if(paid>0){state.treas.cash+=paid;state.logs.push({text:`🔧 مقدم صيانة: ${dev} - ${n} - ${paid}ج - 🕒 ${newM.time}`,cls:'log-sale',time:nowStr()});}
+state.logs.push({text:`🔧 استلام صيانة: ${dev} - ${n} - ${m} - ${prob} - السعر ${price}ج - مدفوع ${paid}ج - باقي ${price-paid}ج`,cls:'log-sale',time:t});
+if(paid>0){state.treas.cash+=paid;state.logs.push({text:`🔧 مقدم صيانة: ${dev} - ${n} - ${paid}ج`,cls:'log-sale',time:t});}
 $('mName').value='';$('mPhone').value='';$('mDev').value='';$('mProb').value='';$('mPrice').value='';$('mPaid').value='';
 save();
 sendTelegram(buildMaintMsg(newM));
 printMaintSticker(newM);
 alert('اتحفظ الجهاز ✅ + باركود الصيانة هيتطبع ✅ + تيليجرام بعت لوحده ✅');
 }
-function renderMaint(){$('maintList').innerHTML=state.maint.map((m,i)=>`<div class="wallet"><div><b>${m.dev}</b> - ${m.name} - ${m.phone}<br><span class="small">${m.prob} | السعر ${m.price}ج | مدفوع ${m.paid}ج | باقي ${m.price-m.paid}ج | كود: ${m.code||''} | ${m.done?'✅ تم':'⏳ صيانة'}</span><br><span class="maintTime">🕒 ${m.time||'بدون تاريخ'}</span>${m.doneTime?`<br><span class="maintTime" style="background:#dcfce7;color:#166534">✅ اتسلم: ${m.doneTime}</span>`:''}</div><div><button class="smallBtn green" onclick="doneMaint(${i})">تم ✅</button><button class="smallBtn dark" onclick="printMaintSticker(state.maint[${i}])">باركود 🖨️</button><button class="smallBtn red" onclick="delMaint(${i})">حذف</button></div></div>`).join('')||'مفيش أجهزة';}
-function doneMaint(i){var m=state.maint[i];if(m.done)return;var rest=m.price-m.paid;if(rest>0){state.treas.cash+=rest;state.logs.push({text:`تسليم صيانة: ${m.dev} - ${m.name} - باقي ${rest}ج - 🕒 ${nowStr()}`,cls:'log-sale',time:nowStr()});}m.done=true;m.doneTime=nowStr();save();sendTelegram('✅ تم تسليم صيانة\n'+m.dev+' - '+m.name+' - باقي '+rest+' ج\n🕒 '+m.doneTime);alert('اتسلم ✅');}
-function delMaint(i){if(confirm('هتمسح؟')){state.maint.splice(i,1);save();}}
+function renderMaint(){$('maintList').innerHTML=state.maint.map((m,i)=>`<div class="wallet"><div><b>${m.dev}</b> - ${m.name} - ${m.phone}<br><span class="small">${m.prob} | السعر ${m.price}ج | مدفوع ${m.paid}ج | باقي ${m.price-m.paid}ج | كود: ${m.code||''} | ${m.done?'✅ تم':'⏳ صيانة'}</span><br><span class="maintTime">🕒 استلام: ${m.time||'بدون تاريخ'}</span>${m.doneTime?`<br><span class="maintTime" style="background:#dcfce7;color:#166534">✅ اتسلم: ${m.doneTime}</span>`:''}</div><div><button class="smallBtn green" onclick="doneMaint(${i})">تم ✅</button><button class="smallBtn dark" onclick="printMaintSticker(state.maint[${i}])">باركود 🖨️</button><button class="smallBtn red" onclick="delMaint(${i})">حذف</button></div></div>`).join('')||'مفيش أجهزة';}
+function doneMaint(i){var m=state.maint[i];if(m.done)return;var rest=m.price-m.paid;var t=nowStr();if(rest>0){state.treas.cash+=rest;state.logs.push({text:`✅ تسليم صيانة: ${m.dev} - ${m.name} - باقي ${rest}ج`,cls:'log-sale',time:t});}else{state.logs.push({text:`✅ تسليم صيانة: ${m.dev} - ${m.name} - مفيش باقي`,cls:'log-sale',time:t});}m.done=true;m.doneTime=t;save();sendTelegram('✅ تم تسليم صيانة\n'+m.dev+' - '+m.name+' - باقي '+rest+' ج\n🕒 '+m.doneTime);alert('اتسلم ✅');}
+function delMaint(i){var m=state.maint[i];if(confirm('هتمسح؟')){state.logs.push({text:`🗑️ حذف صيانة: ${m.dev} - ${m.name} - ${m.phone}`,cls:'log-exp',time:nowStr()});state.maint.splice(i,1);save();}}
 function renderLogs(){var q=($('logSearch').value||'').toLowerCase();var list=[...state.logs].reverse();if(q)list=list.filter(l=>l.text.toLowerCase().includes(q));$('logs').innerHTML=list.map(l=>`<div class="log ${l.cls}">${l.text}<br><span class="small">${l.time}</span></div>`).join('')||'مفيش حركات';$('homeLogs').innerHTML=[...state.logs].reverse().slice(0,5).map(l=>`<div class="log ${l.cls}">${l.text}</div>`).join('')||'مفيش حركات';}
 function exportLogs(){navigator.clipboard.writeText(state.logs.map(l=>l.time+' - '+l.text).join('\n'));alert('اتنسخت ✅');}
 function clearToday(){if(confirm('هتمسح حركات اليوم؟')){state.logs=[];save();}}
@@ -417,7 +420,7 @@ function editInv(i){var it=state.inv[i];editingInv=i;showPage('inv');$('invCat')
 function cancelEditInv(){editingInv=-1;$('cancelEditInvBtn').classList.add('hidden');}
 function deleteInv(i){if(confirm('هتمسح؟')){state.inv.splice(i,1);save();}}
 function sellInv(i){var it=state.inv[i];if(it.qty<=0)return alert('خلص');var price=+prompt('بيع بكام؟',it.sell)||0;if(!price)return;it.qty--;state.treas.cash+=price;state.logs.push({text:`بيع مخزون: ${it.name} - ${price}ج - باقي ${it.qty}`,cls:'log-sale',time:nowStr()});save();alert('اتباع ✅');}
-function printBarcode(i){var it=state.inv[i],code=invCode(it,i),w=window.open('','','width=320,height=220');w.document.write(`<html dir="rtl"><head><meta charset="utf-8"><script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"><\/script><style>@page{size:38mm 25mm;margin:0}body{font-family:Arial;text-align:center;width:38mm;height:25mm;overflow:hidden}h3{font-size:10px;margin:0}div{font-size:9px}svg{width:34mm;height:9mm}</style></head><body><h3>التوكيل - ${it.name}</h3><div>${it.sell} ج</div><svg id="bc"></svg><br><button onclick="print()">اطبع</button><script>JsBarcode("#bc","${code}",{format:"CODE128",width:1.2,height:24,displayValue:true,fontSize:10,margin:0})<\/script></body></html>`);w.document.close();}
+function printBarcode(i){var it=state.inv[i],code=invCode(it,i),w=window.open('','','width=320,height=220');w.document.write(`<html dir="rtl"><head><meta charset="utf-8"><script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"><\/script><style>@page{size:38mm 25mm;margin:0}body{font-family:'Arial Black',Arial;text-align:center;width:38mm;height:25mm;overflow:hidden}h3{font-size:11px;margin:0;font-weight:900}div{font-size:11px;font-weight:900}svg{width:34mm;height:9mm}</style></head><body><h3>التوكيل - ${it.name}</h3><div>${it.sell} ج</div><svg id="bc"></svg><br><button onclick="print()">اطبع</button><script>JsBarcode("#bc","${code}",{format:"CODE128",width:1.2,height:24,displayValue:true,fontSize:10,margin:0})<\/script></body></html>`);w.document.close();}
 function printAllBarcodes(){if(!state.inv.length)return alert('المخزون فاضي');var w=window.open('','','width=700,height=600');w.document.write(`<html dir="rtl"><head><meta charset="utf-8"><script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"><\/script></head><body style="font-family:Arial;text-align:center"><button onclick="print()">اطبع الكل</button><br>${state.inv.map((it,i)=>`<div style="border:1px dashed #000;padding:10px;margin:10px;display:inline-block;width:280px"><b>${it.name}</b><br>${it.sell} ج<br><svg id="bc${i}"></svg></div>`).join('')}<script>${state.inv.map((it,i)=>`JsBarcode("#bc${i}","${invCode(it,i)}",{format:"CODE128",width:1.5,height:60,displayValue:true});`).join('')}<\/script></body></html>`);w.document.close();}
 function renderInv(){var q=($('invSearch').value||'').toLowerCase(),f=$('invFilter').value,list=state.inv.map((it,i)=>({...it,idx:i}));if(f=='low')list=list.filter(x=>x.qty>0&&x.qty<3);if(f=='out')list=list.filter(x=>x.qty<=0);if(['موبايل جديد','موبايل مستعمل','اكسسوار'].includes(f))list=list.filter(x=>x.cat===f);if(q)list=list.filter(x=>(x.name+' '+x.cat+' '+(x.serial||'')).toLowerCase().includes(q));var buy=state.inv.reduce((s,it)=>s+it.qty*it.buy,0),sell=state.inv.reduce((s,it)=>s+it.qty*it.sell,0);$('invTotal').innerText='شراء: '+buy.toLocaleString()+' ج | بيع: '+sell.toLocaleString()+' ج | مكسب: '+(sell-buy).toLocaleString()+' ج';$('invCounts').innerText='جديد: '+state.inv.filter(x=>x.cat=='موبايل جديد').reduce((s,x)=>s+x.qty,0)+' | مستعمل: '+state.inv.filter(x=>x.cat=='موبايل مستعمل').reduce((s,x)=>s+x.qty,0)+' | اكسسوار: '+state.inv.filter(x=>x.cat=='اكسسوار').reduce((s,x)=>s+x.qty,0);$('invList').innerHTML=list.map(it=>`<div style="border:2px solid #e2e8f0;border-radius:12px;padding:10px;margin:6px 0"><b>${it.name}</b> - ${it.cat} - ${it.qty} قطعة<br><span class="small">شراء ${it.buy} - بيع ${it.sell} - كود ${invCode(it,it.idx)}</span><br><svg id="invbc${it.idx}"></svg><div class="flex"><button class="smallBtn green" onclick="sellInv(${it.idx})">بيع 🛒</button><button class="smallBtn dark" onclick="printBarcode(${it.idx})">باركود 🖨️</button><button class="smallBtn teal" onclick="editInv(${it.idx})">تعديل ✏️</button><button class="smallBtn red" onclick="deleteInv(${it.idx})">حذف</button></div></div>`).join('')||'مفيش أصناف';setTimeout(()=>{if(window.JsBarcode)list.forEach(it=>{try{JsBarcode('#invbc'+it.idx,invCode(it,it.idx),{format:'CODE128',width:1.4,height:40,displayValue:false});}catch(e){}});},50);}
 function render(){fixState();buildWallets();renderMaint();renderLogs();renderInv();var sale=0,exp=0;state.logs.forEach(l=>{var m=l.text.match(/(\d+)ج/);if(l.cls=='log-sale'&&m)sale+=+m[1];if(l.cls=='log-exp'&&m)exp+=+m[1];});$('hSale').innerText=sale.toLocaleString()+' ج';$('hExp').innerText=exp.toLocaleString()+' ج';}
