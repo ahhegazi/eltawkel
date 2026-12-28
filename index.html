@@ -33,18 +33,19 @@ button{border:0;padding:12px 14px;border-radius:10px;font-weight:900;cursor:poin
 .wbox.cash{border-color:#16a34a;background:#f0fdf4}.wbox.voda{border-color:#9333ea;background:#faf5ff}.wbox.insta{border-color:#7c3aed;background:#f5f3ff}
 .log{border-bottom:1px solid #eee;padding:8px 0;font-size:14px}.log-sale{border-right:4px solid #16a34a;padding-right:6px}.log-exp{border-right:4px solid #dc2626;padding-right:6px}
 .online{color:#4ade80}.hidden{display:none!important}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{background:#f8fafc;border-radius:12px;padding:12px;text-align:center;cursor:pointer;border:2px solid #e2e8f0}.stat:hover{border-color:#0d9488}.stat b{font-size:22px;display:block}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .lbl{font-size:12px;font-weight:900;color:#475569;margin-bottom:2px;display:block}
 .machine{border:3px solid #0f172a;border-radius:14px;padding:12px;margin:10px 0;background:#fff}
 .visaBox{background:#eff6ff;border:2px dashed #2563eb;border-radius:12px;padding:10px;margin-top:10px}
 .page{display:none}.page.active{display:block}
 .dashCard{background:#fff;border:2px solid #e2e8f0;border-radius:14px;padding:14px;text-align:center;cursor:pointer}.dashCard:hover{border-color:#0d9488}.dashCard b{font-size:22px;display:block}
+.numRow{display:flex;justify-content:space-between;align-items:center;background:#fff;border:2px solid #e9d5ff;border-radius:10px;padding:8px;margin:5px 0}.numRow.active{border-color:#9333ea;background:#faf5ff}
+.custRow{display:flex;justify-content:space-between;align-items:center;background:#f8fafc;border:2px solid #e2e8f0;border-radius:10px;padding:8px;margin:5px 0}
 @media(max-width:750px){.layout{flex-direction:column}.sidebar{width:100%;min-height:auto;position:static;display:none}.sidebar.open{display:block}.grid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
 <header><div><h1>🏪 التوكيل - ELTAWKEEL</h1><p>● <span class="online">متصل أون لاين</span> - <span id="who"></span> - <span id="today"></span></p></div><button class="menuBtn" onclick="document.getElementById('sidebar').classList.toggle('open')">☰ القايمة</button></header>
-
 <div class="wrap" style="max-width:1100px;margin:auto">
 <div class="card" id="loginCard">
 <h2>🔐 تسجيل دخول</h2>
@@ -53,138 +54,121 @@ button{border:0;padding:12px 14px;border-radius:10px;font-weight:900;cursor:poin
 <p class="small">ahmed / 1234 - mahmoud / 1234 - abdo / 1234</p>
 </div>
 </div>
-
 <div id="app" class="hidden">
 <div class="layout">
-<!-- القايمة على اليمين -->
 <nav class="sidebar" id="sidebar">
 <div class="sec">القايمة الرئيسية</div>
 <button id="btn-home" class="active" onclick="showPage('home')">🏠 الرئيسية - اختصارات</button>
 <button id="btn-balances" onclick="showPage('balances')">💰 الأرصدة - الدرج والمحافظ</button>
-<button id="btn-voda" onclick="showPage('voda')">🟣 فودافون كاش</button>
+<button id="btn-voda" onclick="showPage('voda')">🟣 فودافون كاش - 10 أرقام</button>
 <button id="btn-insta" onclick="showPage('insta')">🏦 انستاباي</button>
 <button id="btn-machines" onclick="showPage('machines')">🖨️ المكن - فوري / أوباي / أمان</button>
 <div class="sec">الشغل</div>
 <button id="btn-sale" onclick="showPage('sale')">🛒 بيع سريع</button>
 <button id="btn-maint" onclick="showPage('maint')">🔧 الصيانة</button>
+<button id="btn-customers" onclick="showPage('customers')">👥 قايمة العملا</button>
 <button id="btn-inv" onclick="showPage('inv')">📦 المخزون</button>
 <button id="btn-logs" onclick="showPage('logs')">📋 الحركات</button>
 <div class="sec">النظام</div>
 <button id="btn-settings" onclick="showPage('settings')">⚙️ الإعدادات</button>
 <button onclick="logout()">🚪 خروج</button>
 </nav>
-
 <div class="main">
-
-<!-- 1 - الرئيسية اختصارات بس -->
 <div id="page-home" class="page active">
-<div class="sectionTitle">🏠 الرئيسية - المجمل بس، دوس على أي كارت يدخلك عليه</div>
+<div class="sectionTitle">🏠 الرئيسية - المجمل بس</div>
 <div class="grid">
-<div class="dashCard" onclick="showPage('balances')">💵 الدرج - كاش<b id="hCash">0 ج</b><span class="small">دوس عشان تفتح الدرج</span></div>
-<div class="dashCard" onclick="showPage('voda')">🟣 فودافون كاش<b id="hVoda">0 ج</b><span class="small">دوس عشان تفتح فودافون</span></div>
-<div class="dashCard" onclick="showPage('insta')">🏦 انستاباي<b id="hInsta">0 ج</b><span class="small">دوس عشان تفتح انستا</span></div>
-<div class="dashCard" onclick="showPage('machines')">🖨️ المكن - فوري / أوباي / أمان<b id="hMach">0 ج</b><span class="small">دوس عشان تفتح المكن</span></div>
+<div class="dashCard" onclick="showPage('balances')">💵 الدرج - كاش<b id="hCash">0 ج</b></div>
+<div class="dashCard" onclick="showPage('voda')">🟣 فودافون كاش<b id="hVoda">0 ج</b><span class="small" id="hVodaNum">الرقم المختار: -</span></div>
+<div class="dashCard" onclick="showPage('insta')">🏦 انستاباي<b id="hInsta">0 ج</b></div>
+<div class="dashCard" onclick="showPage('machines')">🖨️ المكن<b id="hMach">0 ج</b></div>
 <div class="dashCard" onclick="showPage('balances')">💰 إجمالي الخزن<b id="hTotal">0 ج</b></div>
+<div class="dashCard" onclick="showPage('maint')">🔧 صيانة اليوم - فلوس دخلت<b id="hMaint" style="color:#0d9488">0 ج</b><span class="small" id="hMaintCount">0 جهاز النهاردة</span></div>
 <div class="dashCard" onclick="showPage('inv')">📦 قيمة المخزون<b id="hInv">0 ج</b></div>
+<div class="dashCard" onclick="showPage('customers')">👥 عدد العملا<b id="hCust">0 عميل</b></div>
 <div class="dashCard" onclick="showPage('sale')">🛒 بيع اليوم<b id="hSale">0 ج</b></div>
 <div class="dashCard" onclick="showPage('sale')">❌ مصاريف اليوم<b id="hExp">0 ج</b></div>
 </div>
 <div class="card"><h2>⚡ اختصارات سريعة</h2>
-<div class="row"><button class="green" onclick="showPage('voda')">🟣 فودافون كاش</button><button class="purple" onclick="showPage('insta')">🏦 انستاباي</button><button class="orange" onclick="showPage('machines')">🖨️ المكن</button><button class="teal" onclick="showPage('sale')">🛒 بيع سريع</button></div>
-<div class="row"><button class="dark" onclick="showPage('maint')">🔧 صيانة</button><button class="dark" onclick="showPage('inv')">📦 مخزون</button><button class="dark" onclick="showPage('logs')">📋 حركات</button></div>
-</div>
+<div class="row"><button class="green" onclick="showPage('voda')">🟣 فودافون كاش</button><button class="purple" onclick="showPage('insta')">🏦 انستاباي</button><button class="orange" onclick="showPage('machines')">🖨️ المكن</button><button class="teal" onclick="showPage('sale')">🛒 بيع سريع</button></div></div>
 <div class="card"><h2>📋 آخر 5 حركات</h2><div id="homeLogs"></div></div>
 </div>
-
-<!-- 2 - الأرصدة بس -->
 <div id="page-balances" class="page">
-<div class="sectionTitle">💰 الأرصدة - الدرج والمحافظ بس</div>
-<div class="card">
-<div id="wallets"></div>
+<div class="sectionTitle">💰 الأرصدة - الدرج + فودافون + انستاباي بس</div>
+<div class="card"><div id="wallets"></div>
 <div class="wbox cash"><div class="flex" style="justify-content:space-between"><b>💵 الدرج - كاش</b><b id="cashBal" style="font-size:22px">0 ج</b></div>
 <div class="row"><input id="cashAmt" type="number" placeholder="المبلغ - كاش"><input id="cashNote" placeholder="ملاحظة"></div>
 <div class="row"><button class="green" style="flex:1" onclick="cashMove('in')">+ إيداع كاش</button><button class="red" style="flex:1" onclick="cashMove('out')">- سحب كاش</button></div></div>
-<div style="margin-top:12px"><b>باقي المحافظ - أورانج / اتصالات</b>
-<div class="row"><select id="wSel"></select><input id="wAmt" type="number" placeholder="مبلغ المحفظة"><input id="wCash" type="number" placeholder="كاش مقابل - انت تكتبه"><input id="wNote" placeholder="ملاحظة"></div>
-<div class="row"><button class="green" onclick="walletMove('in')">+ إيداع</button><button class="red" onclick="walletMove('out')">- سحب</button><button class="dark" onclick="walletTransfer()">↔ تحويل</button></div>
-<div class="row"><input id="newWalletName" placeholder="اسم محفظة جديدة"><button class="teal" onclick="addWallet()">+ إضافة محفظة</button></div></div>
-</div>
-</div>
-
-<!-- 3 - فودافون بس -->
+<div class="row"><input id="newWalletName" placeholder="اسم محفظة جديدة"><button class="teal" onclick="addWallet()">+ إضافة محفظة</button></div>
+</div></div>
 <div id="page-voda" class="page">
-<div class="sectionTitle">🟣 فودافون كاش - بس</div>
-<div class="card">
-<div class="wbox voda"><div class="flex" style="justify-content:space-between"><b>🟣 فودافون كاش</b><b id="vodaBal" style="font-size:22px">0 ج</b></div>
-<p class="small">إيداع = دخل فودافون + خرج كاش &nbsp;|&nbsp; سحب = خرج فودافون + دخل كاش &nbsp;|&nbsp; انت بتكتب القيمتين</p>
-<div class="row"><div style="flex:1"><span class="lbl">💳 مبلغ فودافون</span><input id="vodaAmt" type="number" placeholder="مثال: 1000"></div><div style="flex:1"><span class="lbl">💵 كاش مقابل - انت تكتبه</span><input id="vodaCash" type="number" placeholder="مثال: 990"></div></div>
+<div class="sectionTitle">🟣 فودافون كاش - اختار الرقم الأول</div>
+<div class="card"><div class="wbox voda">
+<div class="flex" style="justify-content:space-between"><b>🟣 إجمالي فودافون - 10 أرقام</b><b id="vodaBal" style="font-size:22px">0 ج</b></div>
+<p class="small">⚠️ لازم تختار الرقم اللي هتشتغل عليه الأول.</p>
+<div class="row"><div style="flex:1"><span class="lbl">📱 اختار رقم فودافون</span><select id="vodaNumSel" onchange="changeVodaNum()"></select></div></div>
+<div class="flex" style="justify-content:space-between"><span class="small">الرقم المختار: <b id="vodaSelectedLabel">-</b></span><span class="small">رصيد الرقم ده: <b id="vodaSelectedBal">0</b> ج</span></div>
+<div id="vodaNumsList"></div>
+<div class="row"><input id="newVodaName" placeholder="اسم الرقم - مثال: رقم 1"><input id="newVodaPhone" placeholder="رقم فودافون - 010xxxxxxxx"><input id="newVodaBal" type="number" placeholder="رصيد البداية"></div>
+<div class="row"><button class="teal" onclick="addVodaNum()">+ إضافة رقم فودافون</button><button class="gray" onclick="add10VodaNums()">+ جهز 10 أرقام فاضية بسرعة</button></div>
+<hr>
+<div class="row"><div style="flex:1"><span class="lbl">💳 مبلغ فودافون</span><input id="vodaAmt" type="number" placeholder="1000"></div><div style="flex:1"><span class="lbl">💵 كاش مقابل - انت تكتبه</span><input id="vodaCash" type="number" placeholder="990"></div></div>
 <div class="row"><input id="vodaNote" placeholder="رقم العميل / ملاحظة"></div>
-<div class="row"><button class="green" style="flex:1" onclick="walletDouble('vodafone','in')">+ إيداع فودافون ✅</button><button class="red" style="flex:1" onclick="walletDouble('vodafone','out')">- سحب فودافون ❌</button></div>
-<p class="small">الدرج دلوقتي: <b id="cashBalVoda">0</b> ج</p></div>
-</div>
-</div>
-
-<!-- 4 - انستا بس -->
+<div class="row"><button class="green" style="flex:1" onclick="walletDouble('vodafone','in')">+ إيداع على الرقم المختار ✅</button><button class="red" style="flex:1" onclick="walletDouble('vodafone','out')">- سحب من الرقم المختار ❌</button></div>
+<p class="small">الدرج دلوقتي: <b id="cashBalVoda">0</b> ج</p>
+</div></div></div>
 <div id="page-insta" class="page">
 <div class="sectionTitle">🏦 انستاباي - بس</div>
-<div class="card">
-<div class="wbox insta"><div class="flex" style="justify-content:space-between"><b>🏦 انستاباي</b><b id="instaBal" style="font-size:22px">0 ج</b></div>
-<p class="small">إيداع = دخل انستا + خرج كاش &nbsp;|&nbsp; سحب = خرج انستا + دخل كاش</p>
-<div class="row"><div style="flex:1"><span class="lbl">🏦 مبلغ انستاباي</span><input id="instaAmt" type="number" placeholder="مثال: 2000"></div><div style="flex:1"><span class="lbl">💵 كاش مقابل - انت تكتبه</span><input id="instaCash" type="number" placeholder="مثال: 2000"></div></div>
+<div class="card"><div class="wbox insta"><div class="flex" style="justify-content:space-between"><b>🏦 انستاباي</b><b id="instaBal" style="font-size:22px">0 ج</b></div>
+<div class="row"><div style="flex:1"><span class="lbl">🏦 مبلغ انستاباي</span><input id="instaAmt" type="number" placeholder="2000"></div><div style="flex:1"><span class="lbl">💵 كاش مقابل</span><input id="instaCash" type="number" placeholder="2000"></div></div>
 <div class="row"><input id="instaNote" placeholder="ملاحظة"></div>
 <div class="row"><button class="green" style="flex:1" onclick="walletDouble('instapay','in')">+ إيداع انستاباي ✅</button><button class="red" style="flex:1" onclick="walletDouble('instapay','out')">- سحب انستاباي ❌</button></div>
-<p class="small">الدرج دلوقتي: <b id="cashBalInsta">0</b> ج</p></div>
-</div>
-</div>
-
-<!-- 5 - المكن بس -->
+<p class="small">الدرج دلوقتي: <b id="cashBalInsta">0</b> ج</p></div></div></div>
 <div id="page-machines" class="page">
 <div class="sectionTitle">🖨️ المكن - فوري / أوباي / أمان - بس</div>
 <div class="card">
-<p class="small">• عملية للعميل: المكنة تنقص - الدرج يزيد<br>• شحن من المندوب: المكنة تزيد - المندوب يزيد<br>• تحصيل المندوب: الدرج ينقص - المندوب ينقص<br>• سحب فيزا: انت بتكتب الرقمين</p>
 <div class="machine"><div class="flex" style="justify-content:space-between"><b>🟡 مكنة فوري</b><b>رصيد المكنة: <span id="fawryBal">0</span> ج</b></div>
 <div class="flex" style="justify-content:space-between"><span class="small">👨‍💼 مندوب فوري: <b id="fawryDel">0</b> ج</span><span class="small">الدرج: <b id="cashBal2">0</b> ج</span></div>
-<div class="row"><div style="flex:1"><span class="lbl">🖨️ مبلغ المكنة</span><input id="fawryAmt" type="number" placeholder="مثال: 50"></div><div style="flex:1"><span class="lbl">💵 فلوس مقابلة - انت تكتبها</span><input id="fawryCash" type="number" placeholder="مثال: 55"></div></div>
+<div class="row"><div style="flex:1"><span class="lbl">🖨️ مبلغ المكنة</span><input id="fawryAmt" type="number"></div><div style="flex:1"><span class="lbl">💵 فلوس مقابلة</span><input id="fawryCash" type="number"></div></div>
 <div class="row"><input id="fawryNote" placeholder="ملاحظة"></div>
 <div class="row"><button class="green" style="flex:1" onclick="machineOp('fawry','service')">🧾 عملية للعميل</button><button class="teal" style="flex:1" onclick="machineOp('fawry','charge')">📥 شحن من المندوب</button><button class="orange" style="flex:1" onclick="machineOp('fawry','collect')">💸 تحصيل المندوب</button></div>
-<div class="visaBox"><b>💳 سحب بالفيزا - فوري</b><div class="row"><div style="flex:1"><span class="lbl">💳 سحبت بالفيزا كام؟ - هتزيد في المكنة</span><input id="fawryVisaAmt" type="number" placeholder="مثال: 1000"></div><div style="flex:1"><span class="lbl">💵 فلوس صاحب الفيزا كام؟ - هتنقص من الدرج</span><input id="fawryVisaCash" type="number" placeholder="مثال: 980"></div></div><div class="row"><input id="fawryVisaNote" placeholder="اسم صاحب الفيزا"></div><button class="dark" style="width:100%" onclick="machineOp('fawry','visa')">💳 تسجيل سحب بالفيزا - فوري ✅</button></div></div>
+<div class="visaBox"><b>💳 سحب بالفيزا - فوري</b><div class="row"><div style="flex:1"><span class="lbl">💳 سحبت بالفيزا كام؟</span><input id="fawryVisaAmt" type="number"></div><div style="flex:1"><span class="lbl">💵 فلوس صاحب الفيزا كام؟</span><input id="fawryVisaCash" type="number"></div></div><div class="row"><input id="fawryVisaNote" placeholder="اسم صاحب الفيزا"></div><button class="dark" style="width:100%" onclick="machineOp('fawry','visa')">💳 تسجيل سحب بالفيزا - فوري ✅</button></div></div>
 <div class="machine"><div class="flex" style="justify-content:space-between"><b>🔵 مكنة أوباي</b><b>رصيد المكنة: <span id="opayBal">0</span> ج</b></div>
 <div class="flex" style="justify-content:space-between"><span class="small">👨‍💼 مندوب أوباي: <b id="opayDel">0</b> ج</span><span class="small">الدرج: <b id="cashBal3">0</b> ج</span></div>
-<div class="row"><div style="flex:1"><span class="lbl">🖨️ مبلغ المكنة</span><input id="opayAmt" type="number" placeholder="مثال: 50"></div><div style="flex:1"><span class="lbl">💵 فلوس مقابلة</span><input id="opayCash" type="number" placeholder="مثال: 50"></div></div>
+<div class="row"><div style="flex:1"><span class="lbl">🖨️ مبلغ المكنة</span><input id="opayAmt" type="number"></div><div style="flex:1"><span class="lbl">💵 فلوس مقابلة</span><input id="opayCash" type="number"></div></div>
 <div class="row"><input id="opayNote" placeholder="ملاحظة"></div>
 <div class="row"><button class="green" style="flex:1" onclick="machineOp('opay','service')">🧾 عملية للعميل</button><button class="teal" style="flex:1" onclick="machineOp('opay','charge')">📥 شحن من المندوب</button><button class="orange" style="flex:1" onclick="machineOp('opay','collect')">💸 تحصيل المندوب</button></div>
-<div class="visaBox"><b>💳 سحب بالفيزا - أوباي</b><div class="row"><div style="flex:1"><span class="lbl">💳 سحبت بالفيزا كام؟</span><input id="opayVisaAmt" type="number" placeholder="1000"></div><div style="flex:1"><span class="lbl">💵 فلوس صاحب الفيزا كام؟</span><input id="opayVisaCash" type="number" placeholder="980"></div></div><div class="row"><input id="opayVisaNote" placeholder="اسم صاحب الفيزا"></div><button class="dark" style="width:100%" onclick="machineOp('opay','visa')">💳 تسجيل سحب بالفيزا - أوباي ✅</button></div></div>
+<div class="visaBox"><b>💳 سحب بالفيزا - أوباي</b><div class="row"><div style="flex:1"><span class="lbl">💳 سحبت بالفيزا كام؟</span><input id="opayVisaAmt" type="number"></div><div style="flex:1"><span class="lbl">💵 فلوس صاحب الفيزا كام؟</span><input id="opayVisaCash" type="number"></div></div><div class="row"><input id="opayVisaNote" placeholder="اسم صاحب الفيزا"></div><button class="dark" style="width:100%" onclick="machineOp('opay','visa')">💳 تسجيل سحب بالفيزا - أوباي ✅</button></div></div>
 <div class="machine"><div class="flex" style="justify-content:space-between"><b>🟢 مكنة أمان</b><b>رصيد المكنة: <span id="amanBal">0</span> ج</b></div>
 <div class="flex" style="justify-content:space-between"><span class="small">👨‍💼 مندوب أمان: <b id="amanDel">0</b> ج</span><span class="small">الدرج: <b id="cashBal4">0</b> ج</span></div>
-<div class="row"><div style="flex:1"><span class="lbl">🖨️ مبلغ المكنة</span><input id="amanAmt" type="number" placeholder="مثال: 50"></div><div style="flex:1"><span class="lbl">💵 فلوس مقابلة</span><input id="amanCash" type="number" placeholder="مثال: 50"></div></div>
+<div class="row"><div style="flex:1"><span class="lbl">🖨️ مبلغ المكنة</span><input id="amanAmt" type="number"></div><div style="flex:1"><span class="lbl">💵 فلوس مقابلة</span><input id="amanCash" type="number"></div></div>
 <div class="row"><input id="amanNote" placeholder="ملاحظة"></div>
 <div class="row"><button class="green" style="flex:1" onclick="machineOp('aman','service')">🧾 عملية للعميل</button><button class="teal" style="flex:1" onclick="machineOp('aman','charge')">📥 شحن من المندوب</button><button class="orange" style="flex:1" onclick="machineOp('aman','collect')">💸 تحصيل المندوب</button></div>
-<div class="visaBox"><b>💳 سحب بالفيزا - أمان</b><div class="row"><div style="flex:1"><span class="lbl">💳 سحبت بالفيزا كام؟</span><input id="amanVisaAmt" type="number" placeholder="1000"></div><div style="flex:1"><span class="lbl">💵 فلوس صاحب الفيزا كام؟</span><input id="amanVisaCash" type="number" placeholder="980"></div></div><div class="row"><input id="amanVisaNote" placeholder="اسم صاحب الفيزا"></div><button class="dark" style="width:100%" onclick="machineOp('aman','visa')">💳 تسجيل سحب بالفيزا - أمان ✅</button></div></div>
+<div class="visaBox"><b>💳 سحب بالفيزا - أمان</b><div class="row"><div style="flex:1"><span class="lbl">💳 سحبت بالفيزا كام؟</span><input id="amanVisaAmt" type="number"></div><div style="flex:1"><span class="lbl">💵 فلوس صاحب الفيزا كام؟</span><input id="amanVisaCash" type="number"></div></div><div class="row"><input id="amanVisaNote" placeholder="اسم صاحب الفيزا"></div><button class="dark" style="width:100%" onclick="machineOp('aman','visa')">💳 تسجيل سحب بالفيزا - أمان ✅</button></div></div>
 <div class="row"><button class="gray" onclick="editMachineStart()">✏️ تعديل رصيد بداية المكن / المندوب</button></div>
-</div>
-</div>
-
-<!-- 6 - بيع -->
+</div></div>
 <div id="page-sale" class="page">
 <div class="sectionTitle">🛒 بيع سريع - بس</div>
 <div class="card">
-<div class="row"><select id="saleType"><option value="بيع اكسسوار">بيع اكسسوار</option><option value="بيع موبايل">بيع موبايل</option><option value="صيانة">صيانة</option><option value="شحن / فودافون كاش">شحن / فودافون كاش</option><option value="انستاباي">انستاباي</option><option value="أخرى">أخرى</option></select><input id="saleDesc" placeholder="التفاصيل"><input id="saleAmt" type="number" placeholder="المبلغ"></div>
-<div class="row"><select id="saleWallet"></select><button class="green" onclick="addSale()">تسجيل بيع / تحصيل ✅</button><button class="red" onclick="addExpense()">تسجيل مصروف ❌</button></div>
-</div>
-</div>
-
-<!-- 7 - صيانة -->
+<div class="row"><select id="saleType"><option>بيع اكسسوار</option><option>بيع موبايل</option><option>صيانة</option><option>شحن / فودافون كاش</option><option>انستاباي</option><option>أخرى</option></select><input id="saleDesc" placeholder="التفاصيل"><input id="saleAmt" type="number" placeholder="المبلغ"></div>
+<div class="row"><select id="saleWallet"></select><button class="green" onclick="addSale()">تسجيل بيع ✅</button><button class="red" onclick="addExpense()">تسجيل مصروف ❌</button></div>
+</div></div>
 <div id="page-maint" class="page">
 <div class="sectionTitle">🔧 الصيانة - بس</div>
 <div class="card">
-<div class="row"><input id="mName" placeholder="اسم العميل"><input id="mPhone" placeholder="رقم العميل"><input id="mDev" placeholder="نوع الجهاز"></div>
+<p class="small">💡 ضغطة واحدة: يتحفظ الجهاز + العميل + تيليجرام يبعت لصاحب المحل لوحده.</p>
+<div class="row"><input id="mName" placeholder="اسم العميل" list="custList"><input id="mPhone" placeholder="رقم العميل" list="custPhones"><input id="mDev" placeholder="نوع الجهاز"></div>
+<datalist id="custList"></datalist><datalist id="custPhones"></datalist>
 <div class="row"><input id="mProb" placeholder="العطل"><input id="mPrice" type="number" placeholder="السعر المتفق عليه"><input id="mPaid" type="number" placeholder="المدفوع مقدم"></div>
-<button class="teal" onclick="addMaint()">+ إضافة جهاز صيانة ✅</button>
+<button class="teal" style="width:100%" onclick="addMaint()">+ إضافة جهاز صيانة + ابعت تيليجرام لصاحب المحل 📲</button>
 <div id="maintList"></div>
-</div>
-</div>
-
-<!-- 8 - مخزون -->
+</div></div>
+<div id="page-customers" class="page">
+<div class="sectionTitle">👥 قايمة العملا</div>
+<div class="card">
+<div class="row"><input id="custSearch" placeholder="🔍 ابحث باسم العميل أو رقمه" oninput="renderCustomers()"><input id="newCustName" placeholder="اسم عميل جديد"><input id="newCustPhone" placeholder="رقم عميل جديد"><button class="teal" onclick="addCustomerManual()">+ إضافة عميل</button></div>
+<p class="small">إجمالي العملا: <b id="custTotal">0</b></p>
+<div id="custListBox"></div>
+</div></div>
 <div id="page-inv" class="page">
 <div class="sectionTitle">📦 المخزون - بس</div>
 <div class="card">
@@ -196,67 +180,88 @@ button{border:0;padding:12px 14px;border-radius:10px;font-weight:900;cursor:poin
 <div class="row"><input id="invSearch" placeholder="🔍 ابحث في المخزون" oninput="renderInv()"><select id="invFilter" onchange="renderInv()"><option value="all">كل الأصناف</option><option value="موبايل جديد">📱 جديد بس</option><option value="موبايل مستعمل">📱 مستعمل بس</option><option value="اكسسوار">🎧 اكسسوار بس</option><option value="low">⚠️ قرب يخلص</option><option value="out">⛔ خلص</option></select></div>
 <button class="dark" onclick="printAllBarcodes()" style="margin-bottom:8px;width:100%">🖨️ طباعة باركود لكل المخزون</button>
 <div id="invList"></div>
-</div>
-</div>
-
-<!-- 9 - حركات -->
+</div></div>
 <div id="page-logs" class="page">
 <div class="sectionTitle">📋 الحركات - بس</div>
 <div class="card">
 <div class="row"><input id="logSearch" placeholder="🔍 ابحث في الحركات" oninput="renderLogs()"><button class="dark" onclick="exportLogs()">📤 تصدير الحركات</button><button class="red" onclick="clearToday()">🗑️ مسح حركات اليوم</button></div>
 <div id="logs"></div>
-</div>
-</div>
-
-<!-- 10 - إعدادات -->
+</div></div>
 <div id="page-settings" class="page">
 <div class="sectionTitle">⚙️ الإعدادات - بس</div>
 <div class="card">
+<p class="small">📲 واتساب صاحب المحل: 201000074789 - تيليجرام: @eltawkeel_bot - chat id: 7607254351 ✅</p>
+<div class="row"><input id="ownerPhone" placeholder="رقم واتساب صاحب المحل"><button class="teal" onclick="saveOwnerPhone()">💾 حفظ رقم صاحب المحل</button></div>
+<p class="small" id="ownerPhoneShow"></p>
+<div class="row"><button class="green" onclick="sendTelegram('🏪 التوكيل - تجربة تيليجرام من النظام ✅');alert('اتبعتت رسالة تجربة على التيليجرام ✅')">📲 جرب تيليجرام دلوقتي</button></div>
 <div class="row"><input id="newPass" type="password" placeholder="باسورد جديد"><button class="teal" onclick="changePass()">غير باسوردي</button></div>
 <div class="row"><input id="restoreInput" placeholder="الصق النسخة الاحتياطية"><button class="purple" onclick="restoreBackup()">♻️ استرجاع النسخة</button></div>
-<div class="row"><button class="orange" onclick="backup()">💾 نسخة احتياطية</button><button class="purple" onclick="resetAll()">♻️ تصفير اليوم - الأرصدة تفضل</button><button class="red" onclick="logout()">خروج</button></div>
-</div>
-</div>
-
-</div>
-</div>
-</div>
-
+<div class="row"><button class="orange" onclick="backup()">💾 نسخة احتياطية</button><button class="purple" onclick="resetAll()">♻️ تصفير اليوم</button><button class="red" onclick="logout()">خروج</button></div>
+</div></div>
+</div></div></div>
 <script>
 var firebaseConfig={apiKey:"AIzaSyB-EXAMPLE",authDomain:"eltawkel.firebaseapp.com",databaseURL:"https://eltawkel-default-rtdb.firebaseio.com",projectId:"eltawkel"};
 try{firebase.initializeApp(firebaseConfig);}catch(e){}
-var db=null; try{db=firebase.database();}catch(e){}
+var db=null;try{db=firebase.database();}catch(e){}
 var $=id=>document.getElementById(id);
-var defaultState={treas:{cash:0,vodafone:0,instapay:0,orange:0,etisalat:0,fawry:0},machines:{fawry:0,opay:0,aman:0},delegates:{fawry:0,opay:0,aman:0},logs:[],maint:[],inv:[],users:{ahmed:'1234',mahmoud:'1234',abdo:'1234'},walletNames:{cash:'💵 الدرج - كاش',vodafone:'🟣 فودافون كاش',instapay:'🏦 انستاباي',orange:'🟠 أورانج كاش',etisalat:'🟢 اتصالات كاش',fawry:'🟡 فوري'}};
+var defaultState={treas:{cash:0,vodafone:0,instapay:0},vodaNumbers:[],vodaSel:0,machines:{fawry:0,opay:0,aman:0},delegates:{fawry:0,opay:0,aman:0},logs:[],maint:[],inv:[],customers:[],ownerPhone:'201000074789',telegramToken:'9097044933:AAHESNyI6RxW3uDpdxZEX-6g2GDMlTJRomA',telegramChatId:'7607254351',users:{ahmed:'1234',mahmoud:'1234',abdo:'1234'},walletNames:{cash:'💵 الدرج - كاش',vodafone:'🟣 فودافون كاش',instapay:'🏦 انستاباي'}};
 var state=JSON.parse(JSON.stringify(defaultState));
-var currentUser=null; var editingInv=-1; var savedWSel='cash'; var savedSaleWallet='cash';
+var currentUser=null,editingInv=-1,savedWSel='cash',savedSaleWallet='cash',lastMaint=null;
 function nowStr(){return new Date().toLocaleString('ar-EG');}
 function todayStr(){return new Date().toLocaleDateString('ar-EG');}
-function fixState(){if(!state.treas)state.treas={};if(!state.machines)state.machines={fawry:0,opay:0,aman:0};if(!state.delegates)state.delegates={fawry:0,opay:0,aman:0};if(!Array.isArray(state.logs))state.logs=[];if(!Array.isArray(state.maint))state.maint=[];if(!Array.isArray(state.inv))state.inv=[];if(!state.users)state.users={ahmed:'1234',mahmoud:'1234',abdo:'1234'};if(!state.walletNames)state.walletNames=defaultState.walletNames;for(var k in defaultState.treas) if(state.treas[k]==null) state.treas[k]=0;for(var k in defaultState.machines) if(state.machines[k]==null) state.machines[k]=0;for(var k in defaultState.delegates) if(state.delegates[k]==null) state.delegates[k]=0;}
-function save(){fixState();localStorage.setItem('eltawkel_v2',JSON.stringify(state));if(db&&currentUser){db.ref('shop').set(state);}render();}
+function todayKey(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+function fixState(){
+if(!state.treas)state.treas={cash:0,vodafone:0,instapay:0};
+delete state.treas.orange;delete state.treas.etisalat;delete state.treas.fawry;
+if(!state.walletNames)state.walletNames=defaultState.walletNames;
+delete state.walletNames.orange;delete state.walletNames.etisalat;delete state.walletNames.fawry;
+if(!Array.isArray(state.vodaNumbers))state.vodaNumbers=[];
+if(state.vodaSel==null)state.vodaSel=0;
+if(!state.machines)state.machines={fawry:0,opay:0,aman:0};
+if(!state.delegates)state.delegates={fawry:0,opay:0,aman:0};
+if(!Array.isArray(state.logs))state.logs=[];
+if(!Array.isArray(state.maint))state.maint=[];
+if(!Array.isArray(state.inv))state.inv=[];
+if(!Array.isArray(state.customers))state.customers=[];
+if(!state.ownerPhone)state.ownerPhone='201000074789';
+state.telegramToken='9097044933:AAHESNyI6RxW3uDpdxZEX-6g2GDMlTJRomA';
+state.telegramChatId='7607254351';
+if(!state.users)state.users={ahmed:'1234',mahmoud:'1234',abdo:'1234'};
+for(var k in defaultState.treas)if(state.treas[k]==null)state.treas[k]=0;
+if(state.vodaNumbers.length){state.treas.vodafone=state.vodaNumbers.reduce((s,n)=>s+(+n.bal||0),0);}
+}
+function save(){fixState();localStorage.setItem('eltawkel_v2',JSON.stringify(state));if(db&&currentUser)db.ref('shop').set(state);render();}
 function loadLocal(){try{var s=JSON.parse(localStorage.getItem('eltawkel_v2'));if(s&&s.treas){state=s;fixState();}}catch(e){}}
 loadLocal();
-if(db){db.ref('shop').on('value',snap=>{var v=snap.val();if(v&&v.treas&&Object.keys(v.treas).length){state=v;fixState();if(currentUser)render();}});}
+if(db)db.ref('shop').on('value',snap=>{var v=snap.val();if(v&&v.treas&&Object.keys(v.treas).length){state=v;fixState();if(currentUser)render();}});
 $('today').innerText=todayStr();
-function showPage(name){
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-var el=$('page-'+name); if(el) el.classList.add('active');
-document.querySelectorAll('.sidebar button').forEach(b=>b.classList.remove('active'));
-var btn=$('btn-'+name); if(btn) btn.classList.add('active');
-document.getElementById('sidebar').classList.remove('open');
-window.scrollTo(0,0);
-}
+function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));var el=$('page-'+name);if(el)el.classList.add('active');document.querySelectorAll('.sidebar button').forEach(b=>b.classList.remove('active'));var btn=$('btn-'+name);if(btn)btn.classList.add('active');document.getElementById('sidebar').classList.remove('open');window.scrollTo(0,0);}
 function doLogin(){var u=$('lu').value.trim().toLowerCase(),p=$('lp').value;fixState();if(state.users[u]&&state.users[u]==p){currentUser=u;$('loginCard').classList.add('hidden');$('app').classList.remove('hidden');$('who').innerText='أهلا '+u;render();showPage('home');}else alert('اسم المستخدم أو الباسورد غلط');}
 function logout(){currentUser=null;$('loginCard').classList.remove('hidden');$('app').classList.add('hidden');}
 function changePass(){var np=$('newPass').value;if(np.length<3)return alert('الباسورد قصير');state.users[currentUser]=np;$('newPass').value='';save();alert('اتغير الباسورد ✅');}
-function restoreBackup(){var t=$('restoreInput').value.trim();if(!t)return alert('الصق النسخة الأول');try{var s=JSON.parse(t);state=s;fixState();save();$('restoreInput').value='';alert('رجعت الأرصدة والمخزون ✅');}catch(e){alert('النسخة مش سليمة');}}
+function restoreBackup(){var t=$('restoreInput').value.trim();if(!t)return alert('الصق النسخة الأول');try{state=JSON.parse(t);fixState();save();$('restoreInput').value='';alert('رجعت الأرصدة ✅');}catch(e){alert('النسخة مش سليمة');}}
+function saveOwnerPhone(){var p=$('ownerPhone').value.trim().replace(/[^0-9]/g,'');if(p.length<10)return alert('اكتب الرقم صح');state.ownerPhone=p;save();alert('اتحفظ ✅');}
+function sendTelegram(msg){
+var token='9097044933:AAHESNyI6RxW3uDpdxZEX-6g2GDMlTJRomA';
+var chat='7607254351';
+fetch('https://api.telegram.org/bot'+token+'/sendMessage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:chat,text:msg})}).catch(e=>console.log(e));
+}
+function buildMaintMsg(m){return '🏪 التوكيل - ELTAWKEEL\n🔧 جهاز صيانة جديد اتستلم\n------------------------\n👤 اسم العميل: '+m.name+'\n📱 رقم العميل: '+m.phone+'\n📱 الجهاز: '+m.dev+'\n⚠️ العطل: '+m.prob+'\n💰 السعر المتفق عليه: '+m.price+' ج\n💵 المدفوع مقدم: '+m.paid+' ج\n💳 الباقي: '+(m.price-m.paid)+' ج\n🕒 التاريخ: '+m.time+'\n👨‍💼 استلمها: '+(currentUser||'');}
+function saveCustomer(name,phone){name=(name||'').trim();phone=(phone||'').trim().replace(/\s/g,'');if(!name&&!phone)return;var found=null;for(var i=0;i<state.customers.length;i++){if(phone&&state.customers[i].phone===phone){found=state.customers[i];break;}}if(found){found.name=name||found.name;found.count=(found.count||0)+1;found.last=todayStr();}else state.customers.push({name:name||'بدون اسم',phone:phone,count:1,last:todayStr()});}
+function addCustomerManual(){var n=$('newCustName').value.trim(),p=$('newCustPhone').value.trim();if(!n&&!p)return alert('اكتب اسم أو رقم');saveCustomer(n,p);$('newCustName').value='';$('newCustPhone').value='';save();alert('اتضاف العميل ✅');}
+function useCustomer(i){var c=state.customers[i];$('mName').value=c.name;$('mPhone').value=c.phone;showPage('maint');}
+function delCustomer(i){if(confirm('هتمسح العميل؟')){state.customers.splice(i,1);save();}}
+function renderCustomers(){var q=(($('custSearch')&&$('custSearch').value)||'').toLowerCase();var list=state.customers.map((c,i)=>({...c,idx:i}));if(q)list=list.filter(c=>(c.name+' '+c.phone).toLowerCase().includes(q));$('custTotal').innerText=state.customers.length;$('custListBox').innerHTML=list.map(c=>`<div class="custRow"><div><b>${c.name}</b> - ${c.phone}<br><span class="small">مرات الصيانة: ${c.count||1} - آخر مرة: ${c.last||''}</span></div><div><button class="smallBtn teal" onclick="useCustomer(${c.idx})">استخدم في صيانة</button> <button class="smallBtn red" onclick="delCustomer(${c.idx})">حذف</button></div></div>`).join('')||'لسه مفيش عملا';var dl1=$('custList'),dl2=$('custPhones');if(dl1)dl1.innerHTML=state.customers.map(c=>`<option value="${c.name}">`).join('');if(dl2)dl2.innerHTML=state.customers.map(c=>`<option value="${c.phone}">`).join('');if($('hCust'))$('hCust').innerText=state.customers.length+' عميل';}
+function addVodaNum(){var name=$('newVodaName').value.trim(),phone=$('newVodaPhone').value.trim(),bal=+$('newVodaBal').value||0;if(!phone)return alert('اكتب رقم فودافون');if(!name)name='رقم '+(state.vodaNumbers.length+1);state.vodaNumbers.push({name:name,phone:phone,bal:bal});state.vodaSel=state.vodaNumbers.length-1;$('newVodaName').value='';$('newVodaPhone').value='';$('newVodaBal').value='';save();alert('اتضاف الرقم ✅');}
+function add10VodaNums(){if(state.vodaNumbers.length>=10)return alert('عندك 10 أرقام');for(var i=state.vodaNumbers.length+1;i<=10;i++)state.vodaNumbers.push({name:'رقم '+i,phone:'',bal:0});save();alert('جهزت 10 أرقام ✅');}
+function changeVodaNum(){state.vodaSel=+$('vodaNumSel').value||0;render();}
+function selectVodaNum(i){state.vodaSel=i;save();showPage('voda');}
+function editVodaNum(i){var n=state.vodaNumbers[i];var name=prompt('اسم الرقم:',n.name);if(name===null)return;var phone=prompt('رقم فودافون:',n.phone);if(phone===null)return;var bal=prompt('رصيد الرقم:',n.bal);if(bal===null)return;n.name=name;n.phone=phone;n.bal=+bal||0;save();}
+function delVodaNum(i){if(confirm('هتمسح الرقم؟')){state.vodaNumbers.splice(i,1);state.vodaSel=0;save();}}
+function renderVodaNums(){var sel=$('vodaNumSel');if(!sel)return;if(!state.vodaNumbers.length){sel.innerHTML='<option>مفيش أرقام - ضيف رقم الأول</option>';$('vodaNumsList').innerHTML='<p class="small">دوس + جهز 10 أرقام</p>';return;}sel.innerHTML=state.vodaNumbers.map((n,i)=>`<option value="${i}">${n.name} - ${n.phone||'بدون رقم'} - ${(+n.bal||0).toLocaleString()} ج</option>`).join('');if(state.vodaSel>=state.vodaNumbers.length)state.vodaSel=0;sel.value=state.vodaSel;var cur=state.vodaNumbers[state.vodaSel];$('vodaSelectedLabel').innerText=cur.name+' - '+cur.phone;$('vodaSelectedBal').innerText=(+cur.bal||0).toLocaleString();if($('hVodaNum'))$('hVodaNum').innerText='الرقم المختار: '+cur.name+' - '+cur.phone;$('vodaNumsList').innerHTML=state.vodaNumbers.map((n,i)=>`<div class="numRow ${i===state.vodaSel?'active':''}"><div><b>${n.name}</b> - ${n.phone||'بدون رقم'}<br><span class="small">رصيد: <b>${(+n.bal||0).toLocaleString()} ج</b></span></div><div><button class="smallBtn teal" onclick="selectVodaNum(${i})">اختار ✅</button> <button class="smallBtn gray" onclick="editVodaNum(${i})">تعديل ✏️</button> <button class="smallBtn red" onclick="delVodaNum(${i})">حذف</button></div></div>`).join('');}
 function buildWallets(){
-if($('wSel')&&$('wSel').value) savedWSel=$('wSel').value;
-if($('saleWallet')&&$('saleWallet').value) savedSaleWallet=$('saleWallet').value;
-var html='';for(var k in state.treas){if(k==='cash'||k==='vodafone'||k==='instapay'||k==='fawry') continue;html+=`<div class="wallet"><div><b>${state.walletNames[k]||k}</b></div><div><b>${(state.treas[k]||0).toLocaleString()} ج</b> <button class="smallBtn gray" onclick="editWalletStart('${k}')">تعديل البداية ✏️</button></div></div>`;} $('wallets').innerHTML=html;
-var opts='';for(var k in state.treas)opts+=`<option value="${k}">${state.walletNames[k]||k}</option>`;$('wSel').innerHTML=opts;$('saleWallet').innerHTML=opts;
-if(state.treas.hasOwnProperty(savedWSel)) $('wSel').value=savedWSel;
-if(state.treas.hasOwnProperty(savedSaleWallet)) $('saleWallet').value=savedSaleWallet;
+var html='';for(var k in state.treas)html+=`<div class="wallet"><div><b>${state.walletNames[k]||k}</b></div><div><b>${(state.treas[k]||0).toLocaleString()} ج</b> <button class="smallBtn gray" onclick="editWalletStart('${k}')">تعديل ✏️</button></div></div>`;$('wallets').innerHTML=html;
+var opts='';for(var k in state.treas)opts+=`<option value="${k}">${state.walletNames[k]||k}</option>`;$('wSel')&&($('wSel').innerHTML=opts);$('saleWallet').innerHTML=opts;
 $('cashBal').innerText=(state.treas.cash||0).toLocaleString()+' ج';
 $('vodaBal').innerText=(state.treas.vodafone||0).toLocaleString()+' ج';
 $('instaBal').innerText=(state.treas.instapay||0).toLocaleString()+' ج';
@@ -266,99 +271,82 @@ $('amanBal').innerText=(state.machines.aman||0).toLocaleString();
 $('fawryDel').innerText=(state.delegates.fawry||0).toLocaleString();
 $('opayDel').innerText=(state.delegates.opay||0).toLocaleString();
 $('amanDel').innerText=(state.delegates.aman||0).toLocaleString();
-if($('cashBalVoda')) $('cashBalVoda').innerText=(state.treas.cash||0).toLocaleString();
-if($('cashBalInsta')) $('cashBalInsta').innerText=(state.treas.cash||0).toLocaleString();
-if($('cashBal2')) $('cashBal2').innerText=(state.treas.cash||0).toLocaleString();
-if($('cashBal3')) $('cashBal3').innerText=(state.treas.cash||0).toLocaleString();
-if($('cashBal4')) $('cashBal4').innerText=(state.treas.cash||0).toLocaleString();
-// الرئيسية
+['cashBalVoda','cashBalInsta','cashBal2','cashBal3','cashBal4'].forEach(id=>{if($(id))$(id).innerText=(state.treas.cash||0).toLocaleString();});
 $('hCash').innerText=(state.treas.cash||0).toLocaleString()+' ج';
 $('hVoda').innerText=(state.treas.vodafone||0).toLocaleString()+' ج';
 $('hInsta').innerText=(state.treas.instapay||0).toLocaleString()+' ج';
-var machTotal=(state.machines.fawry||0)+(state.machines.opay||0)+(state.machines.aman||0);
-$('hMach').innerText=machTotal.toLocaleString()+' ج';
-var totalTreas=Object.values(state.treas).reduce((a,b)=>a+b,0);
-$('hTotal').innerText=(totalTreas+machTotal).toLocaleString()+' ج';
-var invVal=state.inv.reduce((s,it)=>s+(it.qty*it.sell),0); $('hInv').innerText=invVal.toLocaleString()+' ج';
+var mach=(state.machines.fawry||0)+(state.machines.opay||0)+(state.machines.aman||0);
+$('hMach').innerText=mach.toLocaleString()+' ج';
+$('hTotal').innerText=(Object.values(state.treas).reduce((a,b)=>a+b,0)+mach).toLocaleString()+' ج';
+$('hInv').innerText=state.inv.reduce((s,it)=>s+it.qty*it.sell,0).toLocaleString()+' ج';
+var maintToday=state.maint.filter(m=>m.time&&m.time.includes(todayStr()));
+$('hMaint').innerText=maintToday.reduce((s,m)=>s+(+m.paid||0),0).toLocaleString()+' ج مدفوع مقدم';
+$('hMaintCount').innerText=maintToday.length+' جهاز النهاردة - إجمالي أسعارهم: '+maintToday.reduce((s,m)=>s+(+m.price||0),0).toLocaleString()+' ج';
+if($('ownerPhone'))$('ownerPhone').value=state.ownerPhone||'';
+renderVodaNums();renderCustomers();
 }
-function editWalletStart(k){var v=prompt('عدل رصيد البداية لـ '+(state.walletNames[k]||k),state.treas[k]);if(v===null)return;state.treas[k]=+v||0;save();}
-function editMachineStart(){var m=prompt('عدل رصيد بداية أي مكنة؟\nاكتب: fawry أو opay أو aman','fawry');if(!m||!state.machines.hasOwnProperty(m))return;var v=prompt('رصيد بداية مكنة '+m,state.machines[m]);if(v===null)return;state.machines[m]=+v||0;var d=prompt('رصيد بداية مندوب '+m,state.delegates[m]);if(d!==null) state.delegates[m]=+d||0;save();}
-function addWallet(){var n=$('newWalletName').value.trim();if(!n)return alert('اكتب اسم المحفظة');var key='w'+Date.now();state.treas[key]=0;state.walletNames[key]=n;$('newWalletName').value='';save();alert('اتضافت ✅');}
-function cashMove(type){var amt=+$('cashAmt').value||0,note=$('cashNote').value;if(!amt)return alert('اكتب مبلغ الكاش');if(type=='in'){state.treas.cash+=amt;state.logs.push({text:`إيداع ${amt}ج في 💵 الدرج - كاش - ${note}`,cls:'log-sale',time:nowStr()});}else{state.treas.cash-=amt;state.logs.push({text:`سحب ${amt}ج من 💵 الدرج - كاش - ${note}`,cls:'log-exp',time:nowStr()});}$('cashAmt').value='';$('cashNote').value='';save();alert('اتسجل ✅ - الدرج: '+state.treas.cash.toLocaleString()+' ج');}
+function editWalletStart(k){if(k==='vodafone')return alert('عدل من صفحة فودافون بالأرقام');var v=prompt('رصيد البداية',state.treas[k]);if(v!==null){state.treas[k]=+v||0;save();}}
+function editMachineStart(){var m=prompt('fawry أو opay أو aman','fawry');if(!state.machines.hasOwnProperty(m))return;var v=prompt('رصيد المكنة',state.machines[m]);if(v!==null)state.machines[m]=+v||0;var d=prompt('رصيد المندوب',state.delegates[m]);if(d!==null)state.delegates[m]=+d||0;save();}
+function addWallet(){var n=$('newWalletName').value.trim();if(!n)return;var key='w'+Date.now();state.treas[key]=0;state.walletNames[key]=n;$('newWalletName').value='';save();}
+function cashMove(type){var amt=+$('cashAmt').value||0,note=$('cashNote').value;if(!amt)return alert('اكتب المبلغ');if(type=='in'){state.treas.cash+=amt;state.logs.push({text:`إيداع ${amt}ج في الدرج - ${note}`,cls:'log-sale',time:nowStr()});}else{state.treas.cash-=amt;state.logs.push({text:`سحب ${amt}ج من الدرج - ${note}`,cls:'log-exp',time:nowStr()});}$('cashAmt').value='';$('cashNote').value='';save();alert('اتسجل ✅');}
 function walletDouble(key,type){
-var map={vodafone:['vodaAmt','vodaCash','vodaNote'],instapay:['instaAmt','instaCash','instaNote']};
-var ids=map[key]; var amt=+$(ids[0]).value||0, cashAmt=+$(ids[1]).value||0, note=$(ids[2]).value||'';
-var name=state.walletNames[key]||key; if(!amt) return alert('اكتب مبلغ '+name);
-if(!cashAmt && !confirm('مكتبتش الكاش المقابل، هتكمل والكاش = 0 ؟')) return;
-if(type=='in'){state.treas[key]+=amt; state.treas.cash-=cashAmt; state.logs.push({text:`إيداع ${amt}ج في ${name} - خرج كاش مقابل ${cashAmt}ج - ${note} | رصيد ${name}: ${state.treas[key].toLocaleString()} - الدرج: ${state.treas.cash.toLocaleString()}`,cls:'log-sale',time:nowStr()});}
-else{state.treas[key]-=amt; state.treas.cash+=cashAmt; state.logs.push({text:`سحب ${amt}ج من ${name} - دخل كاش مقابل ${cashAmt}ج - ${note} | رصيد ${name}: ${state.treas[key].toLocaleString()} - الدرج: ${state.treas.cash.toLocaleString()}`,cls:'log-exp',time:nowStr()});}
-$(ids[0]).value=''; $(ids[1]).value=''; $(ids[2]).value=''; save(); alert('اتسجل ✅');}
-function walletMove(type){
-var k=$('wSel').value,amt=+$('wAmt').value||0,cashAmt=+$('wCash').value||0,note=$('wNote').value;if(!amt)return alert('اكتب مبلغ المحفظة');savedWSel=k;
-if(k==='cash'){ if(type=='in')state.treas.cash+=amt; else state.treas.cash-=amt; state.logs.push({text:`${type=='in'?'إيداع':'سحب'} ${amt}ج في الدرج - ${note}`,cls:type=='in'?'log-sale':'log-exp',time:nowStr()}); $('wAmt').value='';$('wCash').value='';$('wNote').value='';save();return; }
-if(!cashAmt && !confirm('مكتبتش الكاش المقابل، هتكمل والكاش = 0 ؟')) return;
-if(type=='in'){ state.treas[k]+=amt; state.treas.cash-=cashAmt; state.logs.push({text:`إيداع ${amt}ج في ${state.walletNames[k]} - خرج كاش ${cashAmt}ج - ${note}`,cls:'log-sale',time:nowStr()}); }
-else{ state.treas[k]-=amt; state.treas.cash+=cashAmt; state.logs.push({text:`سحب ${amt}ج من ${state.walletNames[k]} - دخل كاش ${cashAmt}ج - ${note}`,cls:'log-exp',time:nowStr()}); }
-$('wAmt').value='';$('wCash').value='';$('wNote').value='';save();alert('اتسجل ✅');}
-function walletTransfer(){var from=$('wSel').value,amt=+$('wAmt').value||0;var to=prompt('حول من '+(state.walletNames[from])+' لمين؟\nاكتب: cash = الدرج , vodafone = فودافون , instapay = انستاباي');if(!to)return;if(!state.treas.hasOwnProperty(to))return alert('اسم المحفظة غلط');if(!amt)return alert('اكتب المبلغ');state.treas[from]-=amt;state.treas[to]+=amt;state.logs.push({text:`تحويل ${amt}ج من ${state.walletNames[from]} لـ ${state.walletNames[to]}`,cls:'',time:nowStr()});$('wAmt').value='';$('wCash').value='';save();}
+if(key==='vodafone'){
+if(!state.vodaNumbers.length)return alert('ضيف رقم فودافون الأول');
+var cur=state.vodaNumbers[state.vodaSel],amt=+$('vodaAmt').value||0,cashAmt=+$('vodaCash').value||0,note=$('vodaNote').value;
+if(!amt)return alert('اكتب مبلغ فودافون');
+if(type=='in'){cur.bal=(+cur.bal||0)+amt;state.treas.cash-=cashAmt;state.logs.push({text:`إيداع ${amt}ج فودافون ${cur.name} ${cur.phone} - خرج كاش ${cashAmt}ج - ${note}`,cls:'log-sale',time:nowStr()});}
+else{cur.bal=(+cur.bal||0)-amt;state.treas.cash+=cashAmt;state.logs.push({text:`سحب ${amt}ج فودافون ${cur.name} ${cur.phone} - دخل كاش ${cashAmt}ج - ${note}`,cls:'log-exp',time:nowStr()});}
+$('vodaAmt').value='';$('vodaCash').value='';$('vodaNote').value='';save();alert('اتسجل ✅ على '+cur.name);return;
+}
+var amt=+$('instaAmt').value||0,cashAmt=+$('instaCash').value||0,note=$('instaNote').value;
+if(!amt)return alert('اكتب مبلغ انستاباي');
+if(type=='in'){state.treas.instapay+=amt;state.treas.cash-=cashAmt;state.logs.push({text:`إيداع ${amt}ج انستاباي - خرج كاش ${cashAmt}ج - ${note}`,cls:'log-sale',time:nowStr()});}
+else{state.treas.instapay-=amt;state.treas.cash+=cashAmt;state.logs.push({text:`سحب ${amt}ج انستاباي - دخل كاش ${cashAmt}ج - ${note}`,cls:'log-exp',time:nowStr()});}
+$('instaAmt').value='';$('instaCash').value='';$('instaNote').value='';save();alert('اتسجل ✅');
+}
 function machineOp(key,type){
-var names={fawry:'فوري',opay:'أوباي',aman:'أمان'}; var name=names[key];
-if(type==='visa'){
-var visaAmt=+$(key+'VisaAmt').value||0, visaCash=+$(key+'VisaCash').value||0, visaNote=$(key+'VisaNote').value||'';
-if(!visaAmt) return alert('اكتب سحبت بالفيزا كام؟');
-if(!visaCash && !confirm('مكتبتش فلوس صاحب الفيزا، هتكمل والدرج = 0 ؟')) return;
-state.machines[key]+=visaAmt; state.treas.cash-=visaCash;
-state.logs.push({text:`💳 سحب فيزا ${name}: سحب فيزا ${visaAmt}ج - مكنة +${visaAmt}ج - فلوس صاحب الفيزا ${visaCash}ج - الدرج -${visaCash}ج - ${visaNote} | مكنة ${name}: ${state.machines[key].toLocaleString()} ج - الدرج: ${state.treas.cash.toLocaleString()} ج`,cls:'log-sale',time:nowStr()});
-$(key+'VisaAmt').value=''; $(key+'VisaCash').value=''; $(key+'VisaNote').value=''; save();
-alert('اتسجل ✅\nسحب فيزا: '+visaAmt+' ج\nفلوس صاحب الفيزا: '+visaCash+' ج\nمكنة '+name+': '+state.machines[key].toLocaleString()+' ج\nالدرج: '+state.treas.cash.toLocaleString()+' ج');
-return;
+var names={fawry:'فوري',opay:'أوباي',aman:'أمان'},name=names[key];
+if(type==='visa'){var a=+$(key+'VisaAmt').value||0,c=+$(key+'VisaCash').value||0,n=$(key+'VisaNote').value;if(!a)return alert('اكتب سحب الفيزا');state.machines[key]+=a;state.treas.cash-=c;state.logs.push({text:`💳 سحب فيزا ${name}: ${a}ج - فلوس صاحب الفيزا ${c}ج - ${n}`,cls:'log-sale',time:nowStr()});$(key+'VisaAmt').value='';$(key+'VisaCash').value='';$(key+'VisaNote').value='';save();alert('اتسجل ✅');return;}
+var amt=+$(key+'Amt').value||0,cash=+$(key+'Cash').value||0,note=$(key+'Note').value;
+if(!amt)return alert('اكتب مبلغ المكنة');
+if(type==='service'){state.machines[key]-=amt;state.treas.cash+=cash;state.logs.push({text:`🧾 عملية ${name}: مكنة -${amt}ج + درج +${cash}ج - ${note}`,cls:'log-sale',time:nowStr()});}
+if(type==='charge'){state.machines[key]+=amt;state.delegates[key]+=amt;state.logs.push({text:`📥 شحن مندوب ${name}: +${amt}ج - ${note}`,cls:'log-sale',time:nowStr()});}
+if(type==='collect'){var pay=cash>0?cash:amt;state.treas.cash-=pay;state.delegates[key]-=amt;state.logs.push({text:`💸 تحصيل مندوب ${name}: درج -${pay}ج - مندوب -${amt}ج - ${note}`,cls:'log-exp',time:nowStr()});}
+$(key+'Amt').value='';$(key+'Cash').value='';$(key+'Note').value='';save();alert('اتسجل ✅');
 }
-var map={fawry:['fawryAmt','fawryCash','fawryNote'],opay:['opayAmt','opayCash','opayNote'],aman:['amanAmt','amanCash','amanNote']};
-var ids=map[key]; var mAmt=+$(ids[0]).value||0, cashAmt=+$(ids[1]).value||0, note=$(ids[2]).value||'';
-if(!mAmt) return alert('اكتب مبلغ المكنة');
-if(type==='service'){
-if(!cashAmt && !confirm('مكتبتش الفلوس المقابلة، هتكمل والدرج = 0 ؟')) return;
-state.machines[key]-=mAmt; state.treas.cash+=cashAmt;
-state.logs.push({text:`🧾 عملية ${name}: مكنة -${mAmt}ج + الدرج +${cashAmt}ج - ${note} | مكنة ${name}: ${state.machines[key].toLocaleString()} - الدرج: ${state.treas.cash.toLocaleString()}`,cls:'log-sale',time:nowStr()});
-alert('اتسجل ✅');
+function addSale(){var amt=+$('saleAmt').value||0,w=$('saleWallet').value;if(!amt)return alert('اكتب المبلغ');if(w==='vodafone'){alert('روح صفحة فودافون بالأرقام');showPage('voda');return;}state.treas[w]+=amt;state.logs.push({text:`${$('saleType').value}: ${$('saleDesc').value} - ${amt}ج`,cls:'log-sale',time:nowStr()});$('saleDesc').value='';$('saleAmt').value='';save();alert('اتسجل ✅');}
+function addExpense(){var amt=+$('saleAmt').value||0,w=$('saleWallet').value;if(!amt)return;state.treas[w]-=amt;state.logs.push({text:`مصروف: ${$('saleDesc').value} - ${amt}ج`,cls:'log-exp',time:nowStr()});$('saleDesc').value='';$('saleAmt').value='';save();}
+function addMaint(){
+var n=$('mName').value.trim(),m=$('mPhone').value.trim(),dev=$('mDev').value.trim(),prob=$('mProb').value.trim(),price=+$('mPrice').value||0,paid=+$('mPaid').value||0;
+if(!n||!dev)return alert('اكتب اسم العميل والجهاز');
+saveCustomer(n,m);
+var newM={name:n,phone:m,dev:dev,prob:prob,price:price,paid:paid,done:false,time:nowStr(),day:todayKey()};
+state.maint.push(newM);lastMaint=newM;
+state.logs.push({text:`🔧 استلام صيانة: ${dev} - ${n} - ${m} - ${prob} - السعر ${price}ج - مدفوع ${paid}ج`,cls:'log-sale',time:nowStr()});
+if(paid>0){state.treas.cash+=paid;state.logs.push({text:`🔧 مقدم صيانة: ${dev} - ${n} - ${paid}ج`,cls:'log-sale',time:nowStr()});}
+$('mName').value='';$('mPhone').value='';$('mDev').value='';$('mProb').value='';$('mPrice').value='';$('mPaid').value='';
+save();
+sendTelegram(buildMaintMsg(newM));
+alert('اتحفظ الجهاز ✅ + العميل اتحفظ ✅ + تيليجرام بعت لصاحب المحل لوحده ✅');
 }
-if(type==='charge'){
-state.machines[key]+=mAmt; state.delegates[key]+=mAmt;
-state.logs.push({text:`📥 شحن من مندوب ${name}: مكنة +${mAmt}ج - المندوب +${mAmt}ج - ${note} | مكنة ${name}: ${state.machines[key].toLocaleString()} - المندوب: ${state.delegates[key].toLocaleString()}`,cls:'log-sale',time:nowStr()});
-alert('اتشحن ✅');
-}
-if(type==='collect'){
-var pay = cashAmt>0 ? cashAmt : mAmt;
-state.treas.cash-=pay; state.delegates[key]-=mAmt;
-state.logs.push({text:`💸 تحصيل مندوب ${name}: الدرج -${pay}ج - المندوب -${mAmt}ج - ${note} | الدرج: ${state.treas.cash.toLocaleString()} - المندوب: ${state.delegates[key].toLocaleString()}`,cls:'log-exp',time:nowStr()});
-alert('اتحصل ✅');
-}
-$(ids[0]).value=''; $(ids[1]).value=''; $(ids[2]).value=''; save();
-}
-function addSale(){var t=$('saleType').value,d=$('saleDesc').value,amt=+$('saleAmt').value||0,w=$('saleWallet').value;if(!amt)return alert('اكتب المبلغ');savedSaleWallet=w;state.treas[w]+=amt;state.logs.push({text:`${t}: ${d} - ${amt}ج - (+ ${state.walletNames[w]})`,cls:'log-sale',time:nowStr()});$('saleDesc').value='';$('saleAmt').value='';save();alert('اتسجل ✅');}
-function addExpense(){var d=$('saleDesc').value,amt=+$('saleAmt').value||0,w=$('saleWallet').value;if(!amt)return alert('اكتب المبلغ');savedSaleWallet=w;state.treas[w]-=amt;state.logs.push({text:`مصروف: ${d} - ${amt}ج - (- ${state.walletNames[w]})`,cls:'log-exp',time:nowStr()});$('saleDesc').value='';$('saleAmt').value='';save();alert('اتسجل ✅');}
-function addMaint(){var n=$('mName').value,m=$('mPhone').value,dev=$('mDev').value,prob=$('mProb').value,price=+$('mPrice').value||0,paid=+$('mPaid').value||0;if(!n||!dev)return alert('اكتب اسم العميل والجهاز');state.maint.push({name:n,phone:m,dev:dev,prob:prob,price:price,paid:paid,done:false,time:nowStr()});$('mName').value='';$('mPhone').value='';$('mDev').value='';$('mProb').value='';$('mPrice').value='';$('mPaid').value='';save();alert('اتضاف جهاز ✅');}
-function renderMaint(){$('maintList').innerHTML=state.maint.map((m,i)=>`<div class="wallet"><div><b>${m.dev}</b> - ${m.name} - ${m.phone}<br><span class="small">${m.prob} | السعر ${m.price}ج | مدفوع ${m.paid}ج | باقي ${m.price-m.paid}ج | ${m.done?'✅ تم التسليم':'⏳ تحت الصيانة'}</span></div><div><button class="smallBtn green" onclick="doneMaint(${i})">تم ✅</button><button class="smallBtn red" onclick="delMaint(${i})">حذف</button></div></div>`).join('')||'مفيش أجهزة صيانة';}
-function doneMaint(i){var m=state.maint[i];if(m.done)return;var rest=m.price-m.paid;if(rest>0){state.treas.cash+=rest;state.logs.push({text:`تسليم صيانة: ${m.dev} - ${m.name} - باقي ${rest}ج - (+ الدرج)`,cls:'log-sale',time:nowStr()});}m.done=true;save();alert('اتسلم ✅');}
-function delMaint(i){if(confirm('هتمسح الجهاز؟')){state.maint.splice(i,1);save();}}
-function renderLogs(){var q=($('logSearch').value||'').toLowerCase();var list=[...state.logs].reverse();if(q)list=list.filter(l=>l.text.toLowerCase().includes(q));$('logs').innerHTML=list.map(l=>`<div class="log ${l.cls}">${l.text}<br><span class="small">${l.time}</span></div>`).join('')||'مفيش حركات';
-if($('homeLogs')) $('homeLogs').innerHTML=[...state.logs].reverse().slice(0,5).map(l=>`<div class="log ${l.cls}">${l.text}<br><span class="small">${l.time}</span></div>`).join('')||'مفيش حركات';}
-function exportLogs(){var t=state.logs.map(l=>l.time+' - '+l.text).join('\n');navigator.clipboard.writeText(t);alert('اتنسخت الحركات ✅');}
-function clearToday(){if(confirm('هتمسح كل حركات اليوم؟ الأرصدة مش هتتغير')){state.logs=[];save();}}
-function backup(){navigator.clipboard.writeText(JSON.stringify(state));alert('اتنسخت النسخة الاحتياطية ✅');}
-function resetAll(){if(confirm('هتصفر حركات اليوم بس؟')){state.logs=[];save();}}
-function invCode(it,idx){var s=(it.serial||'').toString().replace(/[^A-Za-z0-9]/g,'');if(s.length>=4)return s.slice(0,20);return 'INV-'+(1001+idx);}
-function addInv(){var cat=$('invCat').value,name=$('invName').value.trim(),qty=+$('invQty').value||0,buy=+$('invBuy').value||0,sell=+$('invSell').value||0,serial=$('invSerial').value.trim();if(!name)return alert('اكتب اسم الصنف');if(qty<=0)return alert('اكتب عدد القطع');if(!sell)return alert('اكتب سعر البيع');if(editingInv>=0){var it=state.inv[editingInv];it.cat=cat;it.name=name;it.qty=qty;it.buy=buy;it.sell=sell;it.serial=serial;editingInv=-1;$('cancelEditInvBtn').classList.add('hidden');save();alert('اتعدل الصنف ✅');return;}state.inv.push({cat:cat,name:name,qty:qty,buy:buy,sell:sell,serial:serial,time:nowStr()});$('invName').value='';$('invQty').value='';$('invBuy').value='';$('invSell').value='';$('invSerial').value='';save();alert('اتضاف للمخزون ✅');}
-function editInv(i){var it=state.inv[i];if(!it)return;editingInv=i;showPage('inv');$('invCat').value=it.cat;$('invName').value=it.name;$('invQty').value=it.qty;$('invBuy').value=it.buy;$('invSell').value=it.sell;$('invSerial').value=it.serial||'';$('cancelEditInvBtn').classList.remove('hidden');$('invName').scrollIntoView({behavior:'smooth'});}
-function cancelEditInv(){editingInv=-1;$('cancelEditInvBtn').classList.add('hidden');$('invName').value='';$('invQty').value='';$('invBuy').value='';$('invSell').value='';$('invSerial').value='';}
-function deleteInv(i){if(!confirm('هتمسح '+state.inv[i].name+' من المخزون؟'))return;state.inv.splice(i,1);save();alert('اتمسح ✅');}
-function sellInv(i){var it=state.inv[i];if(!it)return;if(it.qty<=0)return alert('⛔ الصنف ده خلص');var pay=prompt('بيع '+it.name+' - بكام؟ السعر: '+it.sell+' ج',''+it.sell);if(pay===null)return;var price=+pay||0;if(!price)return alert('اكتب السعر');it.qty-=1;state.treas.cash+=price;state.logs.push({text:`بيع من المخزون: ${it.name} - ${it.cat} - ${price}ج - كاش (+ الدرج) - باقي ${it.qty} قطعة`,cls:'log-sale',time:nowStr()});save();alert('اتباع ✅ - باقي '+it.qty+' قطعة');}
-function printBarcode(i){var it=state.inv[i];if(!it)return;var code=invCode(it,i);var w=window.open('','','width=400,height=380');w.document.write(`<html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>باركود - ${it.name}</title><script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"><\/script><style>body{font-family:Arial;text-align:center;padding:20px}h2{margin:5px}.price{font-size:22px;font-weight:900}button{padding:10px 20px;font-size:16px;margin-top:10px}</style></head><body><h2>التوكيل - ELTAWKEEL</h2><h2>${it.name}</h2><div>${it.cat}</div><div class="price">السعر: ${it.sell} ج</div><div>كود: ${code}</div><svg id="bc"></svg><br><button onclick="window.print()">🖨️ اطبع</button><script>JsBarcode("#bc","${code}",{format:"CODE128",width:2,height:80,displayValue:true,fontSize:18});<\/script></body></html>`);w.document.close();}
-function printAllBarcodes(){if(!state.inv.length)return alert('المخزون فاضي');var w=window.open('','','width=700,height=600');var items=state.inv.map((it,i)=>{var code=invCode(it,i);return `<div style="border:1px dashed #000;padding:10px;margin:10px;display:inline-block;width:280px;text-align:center"><b>${it.name}</b><br>${it.cat} - ${it.sell} ج<br><svg id="bc${i}"></svg><br>${code}</div>`;}).join('');w.document.write(`<html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>طباعة كل الباركود</title><script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"><\/script><style>body{font-family:Arial;text-align:center}button{padding:10px 20px;font-size:16px}</style></head><body><h2>التوكيل - باركود المخزون</h2><button onclick="window.print()">🖨️ اطبع الكل</button><br>${items}<script>${state.inv.map((it,i)=>`JsBarcode("#bc${i}","${invCode(it,i)}",{format:"CODE128",width:1.5,height:60,displayValue:true});`).join('')}<\/script></body></html>`);w.document.close();}
-function renderInv(){var q=(($('invSearch').value||'').trim().toLowerCase());var f=$('invFilter').value;var list=state.inv.map((it,i)=>({...it,idx:i}));if(f=='low')list=list.filter(x=>x.qty>0&&x.qty<3);if(f=='out')list=list.filter(x=>x.qty<=0);if(f=='موبايل جديد'||f=='موبايل مستعمل'||f=='اكسسوار')list=list.filter(x=>x.cat===f);if(q)list=list.filter(x=>(x.name+' '+x.cat+' '+(x.serial||'')).toLowerCase().includes(q));var totalVal=state.inv.reduce((s,it)=>s+(it.qty*it.buy),0);var totalSell=state.inv.reduce((s,it)=>s+(it.qty*it.sell),0);var newC=state.inv.filter(x=>x.cat=='موبايل جديد').reduce((s,x)=>s+x.qty,0);var usedC=state.inv.filter(x=>x.cat=='موبايل مستعمل').reduce((s,x)=>s+x.qty,0);var accC=state.inv.filter(x=>x.cat=='اكسسوار').reduce((s,x)=>s+x.qty,0);$('invTotal').innerText='قيمة المخزون شراء: '+totalVal.toLocaleString()+' ج | بيع: '+totalSell.toLocaleString()+' ج | مكسب متوقع: '+(totalSell-totalVal).toLocaleString()+' ج';$('invCounts').innerText=`📱 جديد: ${newC} قطعة | 📱 مستعمل: ${usedC} قطعة | 🎧 اكسسوار: ${accC} قطعة`;$('invList').innerHTML=list.map(it=>{var badge=it.qty<=0?'⛔ خلص':it.qty<3?'⚠️ قرب يخلص':'✅ متوفر';var bg=it.qty<=0?'#fef2f2':it.qty<3?'#fffbeb':'#f0fdf4';var code=invCode(it,it.idx);return `<div style="border:2px solid #e2e8f0;border-radius:12px;padding:10px;margin:6px 0;background:${bg}"><div class="flex" style="justify-content:space-between"><div><b>${it.name}</b> - <span class="badge">${it.cat}</span> - ${badge}<br><span class="small">السيريال: ${it.serial||'-'} | كود الباركود: <b>${code}</b> | شراء: ${it.buy} ج | بيع: ${it.sell} ج | مكسب القطعة: ${it.sell-it.buy} ج</span></div><div style="text-align:center"><b style="font-size:18px">${it.qty} قطعة</b><br><svg id="invbc${it.idx}"></svg></div></div><div class="flex" style="margin-top:8px"><button class="smallBtn green" onclick="sellInv(${it.idx})" ${it.qty<=0?'disabled':''}>بيع قطعة 🛒</button><button class="smallBtn dark" onclick="printBarcode(${it.idx})">🖨️ طباعة باركود</button><button class="smallBtn teal" onclick="editInv(${it.idx})">تعديل ✏️</button><button class="smallBtn red" onclick="deleteInv(${it.idx})">حذف 🗑️</button><button class="smallBtn dark" onclick="state.inv[${it.idx}].qty+=1;save()">+1 قطعة</button></div></div>`;}).join('')||'مفيش أصناف';setTimeout(()=>{if(window.JsBarcode){list.forEach(it=>{try{JsBarcode('#invbc'+it.idx,invCode(it,it.idx),{format:'CODE128',width:1.4,height:40,displayValue:false,margin:2});}catch(e){}});}},50);}
+function renderMaint(){$('maintList').innerHTML=state.maint.map((m,i)=>`<div class="wallet"><div><b>${m.dev}</b> - ${m.name} - ${m.phone}<br><span class="small">${m.prob} | السعر ${m.price}ج | مدفوع ${m.paid}ج | باقي ${m.price-m.paid}ج | ${m.done?'✅ تم':'⏳ صيانة'}</span></div><div><button class="smallBtn green" onclick="doneMaint(${i})">تم ✅</button><button class="smallBtn red" onclick="delMaint(${i})">حذف</button></div></div>`).join('')||'مفيش أجهزة';}
+function doneMaint(i){var m=state.maint[i];if(m.done)return;var rest=m.price-m.paid;if(rest>0){state.treas.cash+=rest;state.logs.push({text:`تسليم صيانة: ${m.dev} - ${m.name} - باقي ${rest}ج`,cls:'log-sale',time:nowStr()});}m.done=true;save();sendTelegram('✅ تم تسليم صيانة\n'+m.dev+' - '+m.name+' - باقي '+rest+' ج');alert('اتسلم ✅');}
+function delMaint(i){if(confirm('هتمسح؟')){state.maint.splice(i,1);save();}}
+function renderLogs(){var q=($('logSearch').value||'').toLowerCase();var list=[...state.logs].reverse();if(q)list=list.filter(l=>l.text.toLowerCase().includes(q));$('logs').innerHTML=list.map(l=>`<div class="log ${l.cls}">${l.text}<br><span class="small">${l.time}</span></div>`).join('')||'مفيش حركات';$('homeLogs').innerHTML=[...state.logs].reverse().slice(0,5).map(l=>`<div class="log ${l.cls}">${l.text}</div>`).join('')||'مفيش حركات';}
+function exportLogs(){navigator.clipboard.writeText(state.logs.map(l=>l.time+' - '+l.text).join('\n'));alert('اتنسخت ✅');}
+function clearToday(){if(confirm('هتمسح حركات اليوم؟')){state.logs=[];save();}}
+function backup(){navigator.clipboard.writeText(JSON.stringify(state));alert('اتنسخت النسخة ✅');}
+function resetAll(){if(confirm('هتصفر حركات اليوم؟')){state.logs=[];save();}}
+function invCode(it,idx){var s=(it.serial||'').replace(/[^A-Za-z0-9]/g,'');return s.length>=4?s.slice(0,20):'INV-'+(1001+idx);}
+function addInv(){var cat=$('invCat').value,name=$('invName').value.trim(),qty=+$('invQty').value||0,buy=+$('invBuy').value||0,sell=+$('invSell').value||0,serial=$('invSerial').value.trim();if(!name||qty<=0||!sell)return alert('اكتب الاسم والعدد وسعر البيع');if(editingInv>=0){Object.assign(state.inv[editingInv],{cat,name,qty,buy,sell,serial});editingInv=-1;$('cancelEditInvBtn').classList.add('hidden');}else state.inv.push({cat,name,qty,buy,sell,serial,time:nowStr()});$('invName').value='';$('invQty').value='';$('invBuy').value='';$('invSell').value='';$('invSerial').value='';save();alert('اتضاف ✅');}
+function editInv(i){var it=state.inv[i];editingInv=i;showPage('inv');$('invCat').value=it.cat;$('invName').value=it.name;$('invQty').value=it.qty;$('invBuy').value=it.buy;$('invSell').value=it.sell;$('invSerial').value=it.serial||'';$('cancelEditInvBtn').classList.remove('hidden');}
+function cancelEditInv(){editingInv=-1;$('cancelEditInvBtn').classList.add('hidden');}
+function deleteInv(i){if(confirm('هتمسح؟')){state.inv.splice(i,1);save();}}
+function sellInv(i){var it=state.inv[i];if(it.qty<=0)return alert('خلص');var price=+prompt('بيع بكام؟',it.sell)||0;if(!price)return;it.qty--;state.treas.cash+=price;state.logs.push({text:`بيع مخزون: ${it.name} - ${price}ج - باقي ${it.qty}`,cls:'log-sale',time:nowStr()});save();alert('اتباع ✅');}
+function printBarcode(i){var it=state.inv[i],code=invCode(it,i),w=window.open('','','width=400,height=380');w.document.write(`<html dir="rtl"><head><meta charset="utf-8"><script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"><\/script><style>body{font-family:Arial;text-align:center}</style></head><body><h2>التوكيل</h2><h2>${it.name}</h2><div>${it.sell} ج</div><svg id="bc"></svg><br><button onclick="print()">اطبع</button><script>JsBarcode("#bc","${code}",{format:"CODE128",width:2,height:80,displayValue:true})<\/script></body></html>`);w.document.close();}
+function printAllBarcodes(){if(!state.inv.length)return alert('المخزون فاضي');var w=window.open('','','width=700,height=600');w.document.write(`<html dir="rtl"><head><meta charset="utf-8"><script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"><\/script></head><body style="font-family:Arial;text-align:center"><button onclick="print()">اطبع الكل</button><br>${state.inv.map((it,i)=>`<div style="border:1px dashed #000;padding:10px;margin:10px;display:inline-block;width:280px"><b>${it.name}</b><br>${it.sell} ج<br><svg id="bc${i}"></svg></div>`).join('')}<script>${state.inv.map((it,i)=>`JsBarcode("#bc${i}","${invCode(it,i)}",{format:"CODE128",width:1.5,height:60,displayValue:true});`).join('')}<\/script></body></html>`);w.document.close();}
+function renderInv(){var q=($('invSearch').value||'').toLowerCase(),f=$('invFilter').value,list=state.inv.map((it,i)=>({...it,idx:i}));if(f=='low')list=list.filter(x=>x.qty>0&&x.qty<3);if(f=='out')list=list.filter(x=>x.qty<=0);if(['موبايل جديد','موبايل مستعمل','اكسسوار'].includes(f))list=list.filter(x=>x.cat===f);if(q)list=list.filter(x=>(x.name+' '+x.cat+' '+(x.serial||'')).toLowerCase().includes(q));var buy=state.inv.reduce((s,it)=>s+it.qty*it.buy,0),sell=state.inv.reduce((s,it)=>s+it.qty*it.sell,0);$('invTotal').innerText='شراء: '+buy.toLocaleString()+' ج | بيع: '+sell.toLocaleString()+' ج | مكسب: '+(sell-buy).toLocaleString()+' ج';$('invCounts').innerText='جديد: '+state.inv.filter(x=>x.cat=='موبايل جديد').reduce((s,x)=>s+x.qty,0)+' | مستعمل: '+state.inv.filter(x=>x.cat=='موبايل مستعمل').reduce((s,x)=>s+x.qty,0)+' | اكسسوار: '+state.inv.filter(x=>x.cat=='اكسسوار').reduce((s,x)=>s+x.qty,0);$('invList').innerHTML=list.map(it=>`<div style="border:2px solid #e2e8f0;border-radius:12px;padding:10px;margin:6px 0"><b>${it.name}</b> - ${it.cat} - ${it.qty} قطعة<br><span class="small">شراء ${it.buy} - بيع ${it.sell} - كود ${invCode(it,it.idx)}</span><br><svg id="invbc${it.idx}"></svg><div class="flex"><button class="smallBtn green" onclick="sellInv(${it.idx})">بيع 🛒</button><button class="smallBtn dark" onclick="printBarcode(${it.idx})">باركود 🖨️</button><button class="smallBtn teal" onclick="editInv(${it.idx})">تعديل ✏️</button><button class="smallBtn red" onclick="deleteInv(${it.idx})">حذف</button></div></div>`).join('')||'مفيش أصناف';setTimeout(()=>{if(window.JsBarcode)list.forEach(it=>{try{JsBarcode('#invbc'+it.idx,invCode(it,it.idx),{format:'CODE128',width:1.4,height:40,displayValue:false});}catch(e){}});},50);}
 function render(){fixState();buildWallets();renderMaint();renderLogs();renderInv();var sale=0,exp=0;state.logs.forEach(l=>{var m=l.text.match(/(\d+)ج/);if(l.cls=='log-sale'&&m)sale+=+m[1];if(l.cls=='log-exp'&&m)exp+=+m[1];});$('hSale').innerText=sale.toLocaleString()+' ج';$('hExp').innerText=exp.toLocaleString()+' ج';}
-function moveNext(el){var card=el.closest('.card');if(!card)return;var fields=Array.from(card.querySelectorAll('input, select')).filter(f=>f.offsetParent!==null&&!f.disabled&&f.type!=='hidden');var idx=fields.indexOf(el);var next=fields[idx+1];if(next){next.focus();try{if(next.select)next.select();}catch(e){}}else{var btn=card.querySelector('button.teal, button.green');if(btn)btn.click();}}
-document.addEventListener('keydown',function(e){if(e.key!=='Enter')return;var el=e.target;if(!el||(el.tagName!=='INPUT'&&el.tagName!=='SELECT'))return;if(el.id==='invSearch'||el.id==='logSearch'||el.id==='restoreInput')return;e.preventDefault();moveNext(el);});
 render();
 </script>
 </body>
