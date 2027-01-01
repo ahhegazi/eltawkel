@@ -3,118 +3,250 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>التوكيل ELTAWKEEL</title>
+<title>التوكيل ELTAWKEEL - نظام كامل</title>
 <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
 <style>
-*{box-sizing:border-box;font-family:Arial}
-body{margin:0;background:#f1f5f9;padding:10px}
-h1{text-align:center;margin:5px 0;font-size:22px}
+*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#f1f5f9;padding:10px;padding-bottom:80px}
+h1{text-align:center;margin:5px 0;font-size:22px}h3{margin:0 0 8px}
 .card{background:#fff;border-radius:12px;padding:12px;margin-bottom:10px;box-shadow:0 2px 8px #0001}
 input,select{width:100%;padding:10px;margin:4px 0;border:1px solid #ddd;border-radius:8px;font-size:14px}
 button{padding:10px 12px;border:0;border-radius:8px;font-weight:900;cursor:pointer;font-size:14px}
 .btn-blue{background:#2563eb;color:#fff;width:100%;margin-top:5px}
-.btn-green{background:#16a34a;color:#fff}
-.btn-orange{background:#f97316;color:#fff}
-.btn-gray{background:#e5e7eb}
-.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.row button{flex:1}
+.btn-green{background:#16a34a;color:#fff}.btn-orange{background:#f97316;color:#fff}
+.btn-red{background:#dc2626;color:#fff}.btn-gray{background:#e5e7eb;color:#000}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.row button{flex:1}
 .item{border:1px solid #eee;border-radius:10px;padding:10px;margin-top:8px;background:#f8fafc}
-.item b{font-size:15px}
-.small{font-size:13px;color:#333;line-height:1.6}
-.badge{font-size:12px;padding:3px 8px;border-radius:20px;background:#fef3c7}
-.search{position:sticky;top:0;z-index:5;background:#f1f5f9;padding:5px 0}
+.small{font-size:13px;color:#333;line-height:1.6}.badge{font-size:12px;padding:3px 8px;border-radius:20px;background:#fef3c7}
+.tabs{position:fixed;bottom:0;right:0;left:0;background:#fff;display:flex;border-top:1px solid #ddd;z-index:99}
+.tabs button{flex:1;background:none;padding:12px 2px;font-size:13px;color:#666}
+.tabs button.active{color:#2563eb;border-top:3px solid #2563eb}
+.page{display:none}.page.active{display:block}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{background:#2563eb;color:#fff;border-radius:10px;padding:12px;text-align:center}
+.stat:nth-child(2){background:#16a34a}.stat:nth-child(3){background:#f97316}.stat:nth-child(4){background:#7c3aed}
+.stat b{font-size:20px;display:block}
+.prod{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.qty{display:flex;gap:4px;align-items:center}.qty button{padding:6px 10px}
 </style>
 </head>
 <body>
 <h1>🏪 التوكيل - ELTAWKEEL</h1>
 
-<div class="card">
-<h3 style="margin:0 0 8px">➕ استلام جهاز صيانة</h3>
+<!-- ===== الرئيسية ===== -->
+<div id="page-home" class="page active">
+<div class="grid">
+<div class="stat"><span>مبيعات اليوم</span><b id="statToday">0 ج</b></div>
+<div class="stat"><span>إجمالي المبيعات</span><b id="statTotal">0 ج</b></div>
+<div class="stat"><span>أجهزة صيانة</span><b id="statMaint">0</b></div>
+<div class="stat"><span>عدد المنتجات</span><b id="statProd">0</b></div>
+</div>
+<div class="card"><h3>⚡ وصول سريع</h3>
+<div class="row"><button class="btn-green" onclick="showPage('sales')">🛒 بيع جديد</button><button class="btn-orange" onclick="showPage('maint')">🔧 استلام صيانة</button></div>
+<div class="row"><button class="btn-gray" onclick="showPage('stock')">📦 المخزون</button><button class="btn-gray" onclick="showPage('reports')">📊 التقارير</button></div>
+</div>
+<div class="card"><h3>🔍 استلام جهاز بالباركود</h3>
+<input id="quickScan" placeholder="اسكان باركود الصيانة هنا واضغط Enter" onkeydown="if(event.key==='Enter')quickFind()">
+<button class="btn-blue" onclick="quickFind()">بحث واستلام</button>
+<div id="quickResult" class="small" style="margin-top:8px"></div>
+</div>
+</div>
+
+<!-- ===== المبيعات / الكاشير ===== -->
+<div id="page-sales" class="page">
+<div class="card"><h3>🛒 الكاشير - بيع جديد</h3>
+<input id="saleSearch" placeholder="🔍 ابحث باسم المنتج أو الباركود" oninput="renderSaleSearch()">
+<div id="saleSearchList"></div>
+<div id="cartList"></div>
+<div class="row" style="font-weight:900;font-size:16px;justify-content:space-between"><span>الإجمالي:</span><span id="cartTotal">0 ج</span></div>
+<input id="saleCustomer" placeholder="اسم العميل (اختياري)">
+<input id="salePaid" type="number" placeholder="المدفوع" inputmode="numeric">
+<button class="btn-blue" onclick="checkout()">✅ إتمام البيع وطباعة فاتورة</button>
+<button class="btn-gray" onclick="clearCart()" style="width:100%;margin-top:5px">مسح الكاشير</button>
+</div>
+<div class="card"><h3>🧾 آخر المبيعات</h3><div id="salesList"></div></div>
+</div>
+
+<!-- ===== المخزون ===== -->
+<div id="page-stock" class="page">
+<div class="card"><h3>📦 إضافة منتج</h3>
+<input id="pName" placeholder="اسم المنتج">
+<input id="pBarcode" placeholder="باركود المنتج (اختياري)">
+<input id="pPrice" type="number" placeholder="سعر البيع" inputmode="numeric">
+<input id="pCost" type="number" placeholder="سعر الشراء" inputmode="numeric">
+<input id="pQty" type="number" placeholder="الكمية" inputmode="numeric" value="1">
+<button class="btn-blue" onclick="addProduct()">💾 حفظ المنتج</button>
+</div>
+<div class="card"><h3>📦 المخزون</h3>
+<input id="stockSearch" placeholder="🔍 بحث في المخزون" oninput="renderStock()">
+<div id="stockList"></div></div>
+</div>
+
+<!-- ===== الصيانة ===== -->
+<div id="page-maint" class="page">
+<div class="card"><h3>🔧 استلام جهاز صيانة</h3>
 <input id="mName" placeholder="اسم العميل">
 <input id="mPhone" placeholder="رقم التليفون" inputmode="numeric">
 <input id="mDev" placeholder="نوع الجهاز - مثال: سامسونج A15">
 <input id="mProb" placeholder="العطل - مثال: شاشة">
-<input id="mPrice" placeholder="التكلفة" type="number" inputmode="numeric">
-<input id="mPaid" placeholder="المدفوع مقدم" type="number" inputmode="numeric" value="0">
+<input id="mPrice" type="number" placeholder="التكلفة" inputmode="numeric">
+<input id="mPaid" type="number" placeholder="المدفوع مقدم" inputmode="numeric" value="0">
 <button class="btn-blue" onclick="addMaint()">💾 حفظ واستلام</button>
 </div>
-
-<div class="card">
-<div class="search">
-<input id="searchMaint" placeholder="🔍 ابحث بالاسم أو التليفون أو الكود أو اسكان الباركود" oninput="renderMaint()">
+<div class="card"><h3>🔧 أجهزة الصيانة</h3>
+<input id="searchMaint" placeholder="🔍 بحث بالاسم أو التليفون أو الكود أو اسكان الباركود" oninput="renderMaint()">
+<div id="maintList"></div></div>
 </div>
-<div id="maintList"></div>
+
+<!-- ===== التقارير ===== -->
+<div id="page-reports" class="page">
+<div class="card"><h3>📊 التقارير</h3>
+<div class="small" id="reportBox"></div>
+<div class="row"><button class="btn-green" onclick="printReport()">🖨️ طباعة التقرير</button><button class="btn-red" onclick="resetAll()">🗑️ مسح كل البيانات</button></div>
+</div>
+<div class="card"><h3>💰 حركة الكاش</h3><div id="cashList" class="small"></div></div>
+</div>
+
+<div class="tabs">
+<button id="tab-home" class="active" onclick="showPage('home')">🏠 الرئيسية</button>
+<button id="tab-sales" onclick="showPage('sales')">🛒 مبيعات</button>
+<button id="tab-stock" onclick="showPage('stock')">📦 مخزون</button>
+<button id="tab-maint" onclick="showPage('maint')">🔧 صيانة</button>
+<button id="tab-reports" onclick="showPage('reports')">📊 تقارير</button>
 </div>
 
 <script>
-var state = JSON.parse(localStorage.getItem('eltawkeel_v1') || '{"maint":[]}');
-function save(){ localStorage.setItem('eltawkeel_v1', JSON.stringify(state)); }
+var state=JSON.parse(localStorage.getItem('eltawkeel_full_v1')||'{"products":[],"sales":[],"maint":[],"cart":[]}');
+function save(){localStorage.setItem('eltawkeel_full_v1',JSON.stringify(state));updateStats();}
+function showPage(p){document.querySelectorAll('.page').forEach(function(e){e.classList.remove('active')});document.getElementById('page-'+p).classList.add('active');document.querySelectorAll('.tabs button').forEach(function(e){e.classList.remove('active')});document.getElementById('tab-'+p).classList.add('active');updateStats();renderAll();window.scrollTo(0,0);}
 
+/* ===== منتجات ===== */
+function addProduct(){
+var name=document.getElementById('pName').value.trim();if(!name){alert('اكتب اسم المنتج');return;}
+var p={id:Date.now(),name:name,barcode:document.getElementById('pBarcode').value.trim()||('P'+Date.now().toString().slice(-6)),price:Number(document.getElementById('pPrice').value||0),cost:Number(document.getElementById('pCost').value||0),qty:Number(document.getElementById('pQty').value||1)};
+state.products.unshift(p);save();renderStock();
+document.getElementById('pName').value='';document.getElementById('pBarcode').value='';document.getElementById('pPrice').value='';document.getElementById('pCost').value='';document.getElementById('pQty').value='1';
+alert('تم حفظ المنتج ✅');
+}
+function renderStock(){
+var q=(document.getElementById('stockSearch').value||'').trim();var list=document.getElementById('stockList');
+var arr=state.products.filter(function(p){return !q||(p.name+p.barcode).includes(q)});
+if(!arr.length){list.innerHTML='<div class="small" style="text-align:center;padding:12px">لا يوجد منتجات</div>';return;}
+list.innerHTML=arr.map(function(p){var i=state.products.indexOf(p);return '<div class="item prod"><div><b>'+p.name+'</b><div class="small">باركود: '+p.barcode+' | سعر: '+p.price+'ج | شراء: '+p.cost+'ج | كمية: '+p.qty+'</div></div><div class="row" style="margin:0"><button class="btn-green" onclick="addToCart('+i+')">➕ بيع</button><button class="btn-gray" onclick="delProduct('+i+')">🗑️</button></div></div>';}).join('');
+}
+function delProduct(i){if(!confirm('حذف المنتج؟'))return;state.products.splice(i,1);save();renderStock();}
+
+/* ===== مبيعات ===== */
+function renderSaleSearch(){
+var q=(document.getElementById('saleSearch').value||'').trim();var box=document.getElementById('saleSearchList');
+if(!q){box.innerHTML='';return;}
+var arr=state.products.filter(function(p){return (p.name+p.barcode).includes(q)});
+box.innerHTML=arr.map(function(p){var i=state.products.indexOf(p);return '<div class="item prod" onclick="addToCart('+i+')"><b>'+p.name+' - '+p.price+'ج</b><span class="small">متاح: '+p.qty+' ➕</span></div>';}).join('')||'<div class="small">لا يوجد</div>';
+}
+function addToCart(pi){
+var p=state.products[pi];if(p.qty<=0){alert('الكمية خلصت');return;}
+var ex=state.cart.find(function(c){return c.id===p.id});
+if(ex) ex.qty++; else state.cart.push({id:p.id,name:p.name,price:p.price,qty:1,pi:pi});
+save();renderCart();showPage('sales');
+}
+function renderCart(){
+var list=document.getElementById('cartList');var total=0;
+if(!state.cart.length){list.innerHTML='<div class="small" style="text-align:center;padding:10px">الكاشير فاضي</div>';}
+else list.innerHTML=state.cart.map(function(c,i){total+=c.price*c.qty;return '<div class="item prod"><b>'+c.name+'</b><div class="qty"><button class="btn-gray" onclick="changeQty('+i+',-1)">-</button><span>'+c.qty+'</span><button class="btn-gray" onclick="changeQty('+i+',1)">+</button><span>'+(c.price*c.qty)+'ج</span><button class="btn-red" onclick="removeCart('+i+')">✕</button></div></div>';}).join('');
+document.getElementById('cartTotal').innerText=total+' ج';
+document.getElementById('salePaid').value=total;
+}
+function changeQty(i,d){state.cart[i].qty+=d;if(state.cart[i].qty<=0) state.cart.splice(i,1);save();renderCart();}
+function removeCart(i){state.cart.splice(i,1);save();renderCart();}
+function clearCart(){state.cart=[];save();renderCart();}
+function checkout(){
+if(!state.cart.length){alert('الكاشير فاضي');return;}
+var total=state.cart.reduce(function(s,c){return s+c.price*c.qty},0);
+var paid=Number(document.getElementById('salePaid').value||total);
+var cust=document.getElementById('saleCustomer').value.trim()||'عميل';
+state.cart.forEach(function(c){var p=state.products.find(function(x){return x.id===c.id});if(p) p.qty-=c.qty;});
+var sale={id:'S'+Date.now().toString().slice(-6),items:JSON.parse(JSON.stringify(state.cart)),total:total,paid:paid,rest:paid-total,customer:cust,time:new Date().toLocaleString('ar-EG')};
+state.sales.unshift(sale);state.cart=[];save();renderCart();renderSales();renderStock();
+document.getElementById('saleCustomer').value='';document.getElementById('salePaid').value='';
+printSaleInvoice(sale);
+}
+function renderSales(){
+var list=document.getElementById('salesList');
+if(!state.sales.length){list.innerHTML='<div class="small">لا يوجد مبيعات</div>';return;}
+list.innerHTML=state.sales.slice(0,20).map(function(s){return '<div class="item"><b>'+s.customer+' - '+s.total+'ج</b><div class="small">'+s.items.map(function(i){return i.name+' × '+i.qty}).join(' | ')+'<br>'+s.time+'</div></div>';}).join('');
+}
+
+/* ===== صيانة ===== */
 function addMaint(){
-  var name=document.getElementById('mName').value.trim();
-  var phone=document.getElementById('mPhone').value.trim();
-  var dev=document.getElementById('mDev').value.trim();
-  var prob=document.getElementById('mProb').value.trim();
-  var price=Number(document.getElementById('mPrice').value||0);
-  var paid=Number(document.getElementById('mPaid').value||0);
-  if(!name){ alert('اكتب اسم العميل'); return; }
-  if(!phone){ alert('اكتب رقم التليفون'); return; }
-  var code='M'+Date.now().toString().slice(-8);
-  var m={code:code,name:name,phone:phone,dev:dev,prob:prob,price:price,paid:paid,remaining:price-paid,time:new Date().toLocaleString('ar-EG'),status:'قيد الصيانة'};
-  state.maint.unshift(m);
-  save(); renderMaint();
-  document.getElementById('mName').value='';
-  document.getElementById('mPhone').value='';
-  document.getElementById('mDev').value='';
-  document.getElementById('mProb').value='';
-  document.getElementById('mPrice').value='';
-  document.getElementById('mPaid').value='0';
-  if(confirm('تم الحفظ ✅\nتطبع باركود الصيانة؟')) printMaintBarcode(0);
+var name=document.getElementById('mName').value.trim();var phone=document.getElementById('mPhone').value.trim();
+var dev=document.getElementById('mDev').value.trim();var prob=document.getElementById('mProb').value.trim();
+var price=Number(document.getElementById('mPrice').value||0);var paid=Number(document.getElementById('mPaid').value||0);
+if(!name){alert('اكتب اسم العميل');return;}if(!phone){alert('اكتب رقم التليفون');return;}
+var code='M'+Date.now().toString().slice(-8);
+var m={code:code,name:name,phone:phone,dev:dev,prob:prob,price:price,paid:paid,remaining:price-paid,time:new Date().toLocaleString('ar-EG'),status:'قيد الصيانة'};
+state.maint.unshift(m);save();renderMaint();
+document.getElementById('mName').value='';document.getElementById('mPhone').value='';document.getElementById('mDev').value='';document.getElementById('mProb').value='';document.getElementById('mPrice').value='';document.getElementById('mPaid').value='0';
+if(confirm('تم الحفظ ✅\nتطبع باركود الصيانة؟')) printMaintBarcode(0);
 }
-
 function renderMaint(){
-  var q=(document.getElementById('searchMaint').value||'').trim();
-  var list=document.getElementById('maintList');
-  var arr=state.maint.filter(function(m){
-    if(!q) return true;
-    return (m.name+m.phone+m.code+m.dev+m.prob).includes(q);
-  });
-  if(!arr.length){ list.innerHTML='<div class="small" style="text-align:center;padding:15px">لا يوجد أجهزة صيانة</div>'; return; }
-  list.innerHTML=arr.map(function(m){
-    var idx=state.maint.indexOf(m);
-    return '<div class="item"><b>'+m.name+' - '+m.dev+'</b> <span class="badge">'+m.status+'</span>'+
-    '<div class="small">كود: '+m.code+' | تليفون: '+(m.phone||'-')+'<br>العطل: '+(m.prob||'-')+'<br>التكلفة: '+m.price+'ج | مدفوع: '+m.paid+'ج | باقي: '+m.remaining+'ج<br>التاريخ: '+m.time+'</div>'+
-    '<div class="row"><button class="btn-green" onclick="printMaintBarcode('+idx+')">🏷️ باركود</button><button class="btn-orange" onclick="printMaintInvoice('+idx+')">🧾 فاتورة</button><button class="btn-gray" onclick="delMaint('+idx+')">🗑️ حذف</button></div></div>';
-  }).join('');
+var q=(document.getElementById('searchMaint').value||'').trim();var list=document.getElementById('maintList');
+var arr=state.maint.filter(function(m){return !q||(m.name+m.phone+m.code+m.dev+m.prob).includes(q)});
+if(!arr.length){list.innerHTML='<div class="small" style="text-align:center;padding:12px">لا يوجد أجهزة</div>';return;}
+list.innerHTML=arr.map(function(m){var idx=state.maint.indexOf(m);return '<div class="item"><b>'+m.name+' - '+m.dev+'</b> <span class="badge">'+m.status+'</span><div class="small">كود: '+m.code+' | تليفون: '+(m.phone||'-')+'<br>العطل: '+(m.prob||'-')+'<br>التكلفة: '+m.price+'ج | مدفوع: '+m.paid+'ج | باقي: '+m.remaining+'ج<br>'+m.time+'</div><div class="row"><button class="btn-green" onclick="printMaintBarcode('+idx+')">🏷️ باركود</button><button class="btn-orange" onclick="printMaintInvoice('+idx+')">🧾 فاتورة</button><button class="btn-gray" onclick="finishMaint('+idx+')">✅ تم</button><button class="btn-red" onclick="delMaint('+idx+')">🗑️</button></div></div>';}).join('');
+}
+function finishMaint(idx){state.maint[idx].status='تم الإصلاح ✅';save();renderMaint();}
+function delMaint(idx){if(!confirm('حذف الجهاز؟'))return;state.maint.splice(idx,1);save();renderMaint();}
+function quickFind(){
+var q=document.getElementById('quickScan').value.trim();if(!q)return;
+var m=state.maint.find(function(x){return x.code===q||x.phone===q});
+document.getElementById('quickResult').innerHTML=m?('<b>'+m.name+' - '+m.dev+'</b><br>العطل: '+m.prob+' | التكلفة: '+m.price+'ج | باقي: '+m.remaining+'ج | الحالة: '+m.status+'<br><button class="btn-green" onclick="printMaintBarcode('+state.maint.indexOf(m)+')">🏷️ باركود</button> <button class="btn-orange" onclick="printMaintInvoice('+state.maint.indexOf(m)+')">🧾 فاتورة</button>'):'<span style="color:red">مش لاقي جهاز بالكود ده</span>';
 }
 
-// ===== باركود الصيانة - ليبل 50 × 25 =====
-// اسم - رقم تليفون - تكلفة - عطل
-// كله نفس حجم وتقل ELTAWKEEL - من غير رقم تحت الباركود
+/* ===== طباعة ===== */
+// باركود الصيانة - ليبل 50 × 25 - اسم / تليفون / تكلفة / عطل - كله نفس حجم وتقل ELTAWKEEL - من غير رقم تحت الباركود
 function printMaintBarcode(idx){
-  var m=state.maint[idx]; if(!m) return;
-  var tmp=document.createElement('svg');
-  try{ JsBarcode(tmp,m.code,{format:"CODE128",width:1.5,height:28,displayValue:false,margin:0}) }catch(e){}
-  var w=window.open('','','width=500,height=300');
-  w.document.write('<!DOCTYPE html><html dir="rtl"><head><meta charset="utf-8"><style>@page{size:50mm 25mm;margin:0}*{margin:0;padding:0}body{width:50mm;height:25mm;font-family:Arial;text-align:center;padding:1mm}.l{font-size:11px;font-weight:900;line-height:1.4}svg{width:44mm!important;height:6mm!important}</style></head><body><div class="l">التوكيل ELTAWKEEL</div><div class="l">'+m.name+' - '+(m.phone||'-')+'</div><div class="l">التكلفة: '+m.price+'ج - العطل: '+(m.prob||'-')+'</div>'+tmp.outerHTML+'<script>setTimeout(function(){window.print();setTimeout(function(){window.close()},500)},400)<\/script></body></html>');
-  w.document.close();
+var m=state.maint[idx];if(!m)return;
+var tmp=document.createElement('svg');
+try{JsBarcode(tmp,m.code,{format:"CODE128",width:1.5,height:28,displayValue:false,margin:0})}catch(e){}
+var w=window.open('','','width=500,height=300');
+w.document.write('<!DOCTYPE html><html dir="rtl"><head><meta charset="utf-8"><style>@page{size:50mm 25mm;margin:0}*{margin:0;padding:0}body{width:50mm;height:25mm;font-family:Arial;text-align:center;padding:1mm}.l{font-size:11px;font-weight:900;line-height:1.4}svg{width:44mm!important;height:6mm!important}</style></head><body><div class="l">التوكيل ELTAWKEEL</div><div class="l">'+m.name+' - '+(m.phone||'-')+'</div><div class="l">التكلفة: '+m.price+'ج - العطل: '+(m.prob||'-')+'</div>'+tmp.outerHTML+'<script>setTimeout(function(){window.print();setTimeout(function(){window.close()},500)},400)<\/script></body></html>');
+w.document.close();
 }
-
-// ===== فاتورة الصيانة - فاتورة حرارية 80mm =====
+// فاتورة صيانة حرارية 80mm
 function printMaintInvoice(idx){
-  var m=state.maint[idx]; if(!m) return;
-  var rest=m.price-m.paid;
-  var w=window.open('','','width=400,height=600');
-  w.document.write('<!DOCTYPE html><html dir="rtl"><head><meta charset="utf-8"><style>@page{size:80mm auto;margin:0}*{margin:0;padding:0}body{width:80mm;font-family:Arial;text-align:center;padding:3mm}.t{font-size:16px;font-weight:900}.s{font-size:12px}.line{border-top:1px dashed #000;margin:4px 0}table{width:100%;font-size:13px;text-align:right}td{padding:3px 2px}td:last-child{text-align:left;font-weight:900}.f{font-size:11px;margin-top:6px}</style></head><body><div class="t">🏪 التوكيل - ELTAWKEEL</div><div class="s">🧾 فاتورة استلام صيانة</div><div class="line"></div><table><tr><td>كود الجهاز</td><td>'+m.code+'</td></tr><tr><td>اسم العميل</td><td>'+m.name+'</td></tr><tr><td>رقم العميل</td><td>'+(m.phone||'-')+'</td></tr><tr><td>نوع الجهاز</td><td>'+m.dev+'</td></tr><tr><td>العطل</td><td>'+(m.prob||'-')+'</td></tr><tr><td>السعر / التكلفة</td><td>'+m.price+' ج</td></tr><tr><td>المدفوع مقدم</td><td>'+m.paid+' ج</td></tr><tr><td>الباقي</td><td>'+rest+' ج</td></tr><tr><td>التاريخ</td><td>'+m.time+'</td></tr></table><div class="line"></div><div class="s">توقيع العميل: ....................</div><div class="s">توقيع التوكيل: ....................</div><div class="f">شكراً لثقتك في التوكيل 🙏</div><script>setTimeout(function(){window.print();setTimeout(function(){window.close()},500)},400)<\/script></body></html>');
-  w.document.close();
+var m=state.maint[idx];if(!m)return;var rest=m.price-m.paid;
+var w=window.open('','','width=400,height=600');
+w.document.write('<!DOCTYPE html><html dir="rtl"><head><meta charset="utf-8"><style>@page{size:80mm auto;margin:0}*{margin:0;padding:0}body{width:80mm;font-family:Arial;text-align:center;padding:3mm}.t{font-size:16px;font-weight:900}.s{font-size:12px}.line{border-top:1px dashed #000;margin:4px 0}table{width:100%;font-size:13px;text-align:right}td{padding:3px 2px}td:last-child{text-align:left;font-weight:900}</style></head><body><div class="t">🏪 التوكيل - ELTAWKEEL</div><div class="s">🧾 فاتورة استلام صيانة</div><div class="line"></div><table><tr><td>كود الجهاز</td><td>'+m.code+'</td></tr><tr><td>اسم العميل</td><td>'+m.name+'</td></tr><tr><td>رقم العميل</td><td>'+(m.phone||'-')+'</td></tr><tr><td>نوع الجهاز</td><td>'+m.dev+'</td></tr><tr><td>العطل</td><td>'+(m.prob||'-')+'</td></tr><tr><td>التكلفة</td><td>'+m.price+' ج</td></tr><tr><td>المدفوع</td><td>'+m.paid+' ج</td></tr><tr><td>الباقي</td><td>'+rest+' ج</td></tr><tr><td>التاريخ</td><td>'+m.time+'</td></tr></table><div class="line"></div><div class="s">توقيع العميل: ....................</div><div class="s">توقيع التوكيل: ....................</div><div class="s" style="margin-top:6px">شكراً لثقتك في التوكيل 🙏</div><script>setTimeout(function(){window.print();setTimeout(function(){window.close()},500)},400)<\/script></body></html>');
+w.document.close();
+}
+// فاتورة بيع حرارية 80mm
+function printSaleInvoice(s){
+var w=window.open('','','width=400,height=600');
+var rows=s.items.map(function(i){return '<tr><td>'+i.name+' × '+i.qty+'</td><td>'+(i.price*i.qty)+' ج</td></tr>';}).join('');
+w.document.write('<!DOCTYPE html><html dir="rtl"><head><meta charset="utf-8"><style>@page{size:80mm auto;margin:0}*{margin:0;padding:0}body{width:80mm;font-family:Arial;text-align:center;padding:3mm}.t{font-size:16px;font-weight:900}.s{font-size:12px}.line{border-top:1px dashed #000;margin:4px 0}table{width:100%;font-size:13px;text-align:right}td{padding:3px 2px}td:last-child{text-align:left;font-weight:900}</style></head><body><div class="t">🏪 التوكيل - ELTAWKEEL</div><div class="s">🧾 فاتورة بيع - '+s.id+'</div><div class="line"></div><table>'+rows+'</table><div class="line"></div><table><tr><td>الإجمالي</td><td>'+s.total+' ج</td></tr><tr><td>المدفوع</td><td>'+s.paid+' ج</td></tr><tr><td>الباقي</td><td>'+s.rest+' ج</td></tr><tr><td>العميل</td><td>'+s.customer+'</td></tr><tr><td>التاريخ</td><td>'+s.time+'</td></tr></table><div class="line"></div><div class="s">شكراً لثقتك في التوكيل 🙏</div><script>setTimeout(function(){window.print();setTimeout(function(){window.close()},500)},400)<\/script></body></html>');
+w.document.close();
+}
+function printReport(){
+var w=window.open('','','width=400,height=600');
+w.document.write('<!DOCTYPE html><html dir="rtl"><head><meta charset="utf-8"><style>@page{size:80mm auto;margin:0}body{width:80mm;font-family:Arial;text-align:center;padding:3mm}table{width:100%;font-size:13px;text-align:right}td{padding:3px}</style></head><body><h3>تقرير التوكيل</h3>'+document.getElementById('reportBox').innerHTML+'<script>setTimeout(function(){window.print()},400)<\/script></body></html>');w.document.close();
 }
 
-function delMaint(idx){
-  if(!confirm('حذف جهاز '+state.maint[idx].name+' ؟')) return;
-  state.maint.splice(idx,1); save(); renderMaint();
+/* ===== تقارير / إحصائيات ===== */
+function updateStats(){
+var today=new Date().toLocaleDateString('ar-EG');
+var todayTotal=state.sales.filter(function(s){return s.time.includes(today)}).reduce(function(a,s){return a+s.total},0);
+var total=state.sales.reduce(function(a,s){return a+s.total},0);
+document.getElementById('statToday').innerText=todayTotal+' ج';
+document.getElementById('statTotal').innerText=total+' ج';
+document.getElementById('statMaint').innerText=state.maint.length;
+document.getElementById('statProd').innerText=state.products.length;
+var maintPaid=state.maint.reduce(function(a,m){return a+m.paid},0);
+var maintRest=state.maint.reduce(function(a,m){return a+m.remaining},0);
+document.getElementById('reportBox').innerHTML='إجمالي المبيعات: '+total+' ج<br>مبيعات اليوم: '+todayTotal+' ج<br>عدد فواتير البيع: '+state.sales.length+'<br>أجهزة الصيانة: '+state.maint.length+'<br>مقدم صيانة: '+maintPaid+' ج<br>باقي صيانة: '+maintRest+' ج<br>عدد المنتجات: '+state.products.length;
+document.getElementById('cashList').innerHTML=state.sales.slice(0,10).map(function(s){return 'بيع '+s.id+' - '+s.total+'ج - '+s.time}).join('<br>')||'لا يوجد';
 }
-
-renderMaint();
+function resetAll(){if(!confirm('مسح كل البيانات نهائياً؟'))return;localStorage.removeItem('eltawkeel_full_v1');location.reload();}
+function renderAll(){renderStock();renderCart();renderSales();renderMaint();updateStats();}
+renderAll();
 </script>
 </body>
 </html>
