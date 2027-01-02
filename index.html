@@ -11,7 +11,16 @@ let state=JSON.parse(JSON['stringify'](DS)),currentUser=null,currentRole=null,lo
 let nowStr=()=>new Date().toLocaleString('ar-EG'),todayStr=()=>new Date().toLocaleDateString('ar-EG'),activeVoda=()=>state.vodaLines.find(l=>l.active)||state.vodaLines[0],visibleLogs=a=>currentRole=='owner'||!currentUser?a:a.filter(l=>!l.user||l.user==currentUser),logKey=l=>(l.ts||0)+'|'+l.text+'|'+(l.user||'');
 function mergeLogs(a,b){let m={},o=[];(a||[]).concat(b||[]).forEach(l=>{let k=logKey(l);if(!m[k]){m[k]=1;o.push(l)}});return o.sort((x,y)=>(x.ts||0)-(y.ts||0))}
 function fixState(){let n=new Date(),mk=n.getFullYear()+'-'+(n.getMonth()+1),dk=n.toDateString();if(state.vodaMonthKey!=mk){state.vodaMonthKey=mk;state.instaMonthTotal=0;(state.vodaLines||[]).forEach(l=>l.month=0)}if(state.lastDayKey!=dk){state.lastDayKey=dk;(state.vodaLines||[]).forEach(l=>{l.dayIn=0;l.dayOut=0})}['users','drawers','machines','delegates','machineStart','startOfDay','customUsers'].forEach(k=>{if(!state[k])state[k]=JSON.parse(JSON['stringify'](DS[k]))});if(!state.vodaLines)state.vodaLines=makeVoda();MACHINES.forEach(m=>{if(state.machines[m.id]==null)state.machines[m.id]=0;if(state.delegates[m.id]==null)state.delegates[m.id]=0});['logs','maint','inv','credits','alayna','suppliers','shorts','closes','customers','salesToday','cats'].forEach(k=>{if(!state[k])state[k]=k=='cats'?CATS.slice():[]})}
-function autoBackup(){try{let a=JSON.parse(localStorage.getItem('eltawkel_backups')||'[]');a.push({ts:Date.now(),time:nowStr(),data:JSON['stringify'](state)});if(a.length>50)a=a.slice(-50);localStorage.setItem('eltawkel_backups',[STRIPPED]
+function autoBackup(){
+try{
+let k='eltawkel_backups';
+let a=JSON.parse(localStorage.getItem(k)||'[]');
+a.push({ts:Date.now(),time:nowStr(),data:JSON['stringify'](state)});
+if(a.length>50)a=a.slice(-50);
+let s=JSON['stringify'](a);
+localStorage.setItem(k,s);
+}catch(e){}
+}
 function save(){fixState();localStorage.setItem('eltawkel_final_2027',JSON['stringify'](state));autoBackup();if(!isSyncing)try{dbRef.set(state)}catch(e){}render()}
 try{let o=JSON.parse(localStorage.getItem('eltawkel_final_2027'));if(o&&o.treas){state=o;fixState()}}catch(e){}
 try{dbRef.on('value',snap=>{let c=snap.val();if(!c||!c.treas||isSyncing)return;let merged=mergeLogs(state.logs,c.logs||[]),hasNew=merged.length>state.logs.length;if(c.customUsers)for(let k in c.customUsers)if(!state.customUsers[k])state.customUsers[k]=c.customUsers[k];if(hasNew){isSyncing=true;state.logs=merged;['treas','drawers','machines','delegates','vodaLines','maint','inv','credits','alayna','suppliers','shorts','closes','customers','salesToday','startOfDay','machineStart','instaMonthTotal'].forEach(k=>{if(c[k]!=null)state[k]=c[k]});fixState();render();isSyncing=false;localStorage.setItem('eltawkel_final_2027',JSON['stringify'](state))}})}catch(e){}
